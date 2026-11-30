@@ -1,0 +1,211 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "language": {
+      "type": "enum",
+      "label": "Language",
+      "default": "en",
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "fr",
+          "label": "Francais"
+        },
+        {
+          "value": "es",
+          "label": "Espanol"
+        },
+        {
+          "value": "de",
+          "label": "Deutsch"
+        },
+        {
+          "value": "it",
+          "label": "Italiano"
+        }
+      ]
+    },
+    "title": {
+      "type": "string",
+      "label": "Event name on the back (optional), e.g. Lea & Tom",
+      "default": "",
+      "max_length": 20
+    },
+    "approve": {
+      "type": "boolean",
+      "label": "Wall: approve each message before it shows",
+      "default": true
+    },
+    "quiz_seconds": {
+      "type": "enum",
+      "label": "Quiz: seconds per question",
+      "default": "20",
+      "options": [
+        {
+          "value": "10",
+          "label": "10 s"
+        },
+        {
+          "value": "20",
+          "label": "20 s"
+        },
+        {
+          "value": "30",
+          "label": "30 s"
+        }
+      ]
+    },
+    "quiz_auto": {
+      "type": "boolean",
+      "label": "Quiz: plays by itself (answer, scores, next question), like a game show",
+      "default": true
+    },
+    "poll_seconds": {
+      "type": "enum",
+      "label": "Poll: close the vote by itself after",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "Never (close by hand)"
+        },
+        {
+          "value": "30",
+          "label": "30 s"
+        },
+        {
+          "value": "60",
+          "label": "60 s"
+        },
+        {
+          "value": "120",
+          "label": "2 min"
+        }
+      ]
+    },
+    "poll_questions": {
+      "type": "group",
+      "label": "Poll questions (shown in Poll only)",
+      "fields": {
+        "p1": {
+          "type": "string",
+          "label": "Poll question 1: Question | answer | answer (2 to 4 answers)",
+          "default": "Best pizza? | Margherita | Pepperoni | Hawaiian | Veggie",
+          "max_length": 120
+        },
+        "p2": {
+          "type": "string",
+          "label": "Poll question 2",
+          "default": "Coffee or tea? | Coffee | Tea",
+          "max_length": 120
+        },
+        "p3": {
+          "type": "string",
+          "label": "Poll question 3",
+          "default": "Beach or mountains? | Beach | Mountains",
+          "max_length": 120
+        },
+        "p4": {
+          "type": "string",
+          "label": "Poll question 4",
+          "default": "",
+          "max_length": 120
+        },
+        "p5": {
+          "type": "string",
+          "label": "Poll question 5",
+          "default": "",
+          "max_length": 120
+        },
+        "p6": {
+          "type": "string",
+          "label": "Poll question 6",
+          "default": "",
+          "max_length": 120
+        },
+        "p7": {
+          "type": "string",
+          "label": "Poll question 7",
+          "default": "",
+          "max_length": 120
+        },
+        "p8": {
+          "type": "string",
+          "label": "Poll question 8",
+          "default": "",
+          "max_length": 120
+        }
+      }
+    },
+    "questions": {
+      "type": "group",
+      "label": "Quiz questions (shown in Quiz only)",
+      "fields": {
+        "q1": {
+          "type": "string",
+          "label": "Quiz question 1: Question | answer | *right answer (2 to 4 answers)",
+          "default": "Capital of Australia? | Sydney | *Canberra | Melbourne | Perth",
+          "max_length": 120
+        },
+        "q2": {
+          "type": "string",
+          "label": "Quiz question 2",
+          "default": "Largest planet? | Earth | *Jupiter | Mars | Saturn",
+          "max_length": 120
+        },
+        "q3": {
+          "type": "string",
+          "label": "Quiz question 3",
+          "default": "How many legs has a spider? | 6 | *8 | 10",
+          "max_length": 120
+        },
+        "q4": {
+          "type": "string",
+          "label": "Quiz question 4",
+          "default": "",
+          "max_length": 120
+        },
+        "q5": {
+          "type": "string",
+          "label": "Quiz question 5",
+          "default": "",
+          "max_length": 120
+        },
+        "q6": {
+          "type": "string",
+          "label": "Quiz question 6",
+          "default": "",
+          "max_length": 120
+        },
+        "q7": {
+          "type": "string",
+          "label": "Quiz question 7",
+          "default": "",
+          "max_length": 120
+        },
+        "q8": {
+          "type": "string",
+          "label": "Quiz question 8",
+          "default": "",
+          "max_length": 120
+        }
+      }
+    },
+    "page": {
+      "type": "string",
+      "label": "Phone page address (advanced)",
+      "default": "https://foxanthrope.github.io/crowd/",
+      "max_length": 80
+    },
+    "server": {
+      "type": "string",
+      "label": "ntfy server (advanced): your own for no daily limit",
+      "default": "https://ntfy.sh",
+      "max_length": 80
+    }
+  }
+}

@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>Crowd · BUSY Bar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%208%208%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20rx%3D%221.5%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220.08%22%20y%3D%224.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%23ff3b30%22/%3E%3Crect%20x%3D%220.08%22%20y%3D%225.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%23ff3b30%22/%3E%3Crect%20x%3D%220.08%22%20y%3D%226.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%23ff3b30%22/%3E%3Crect%20x%3D%220.08%22%20y%3D%227.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%23ff3b30%22/%3E%3Crect%20x%3D%221.08%22%20y%3D%224.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%23ff3b30%22/%3E%3Crect%20x%3D%221.08%22%20y%3D%225.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%23ff3b30%22/%3E%3Crect%20x%3D%221.08%22%20y%3D%226.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%23ff3b30%22/%3E%3Crect%20x%3D%221.08%22%20y%3D%227.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%23ff3b30%22/%3E%3Crect%20x%3D%223.08%22%20y%3D%220.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%223.08%22%20y%3D%221.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%223.08%22%20y%3D%222.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%223.08%22%20y%3D%223.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%223.08%22%20y%3D%224.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%223.08%22%20y%3D%225.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%223.08%22%20y%3D%226.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%223.08%22%20y%3D%227.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%224.08%22%20y%3D%220.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%224.08%22%20y%3D%221.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%224.08%22%20y%3D%222.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%224.08%22%20y%3D%223.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%224.08%22%20y%3D%224.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%224.08%22%20y%3D%225.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%224.08%22%20y%3D%226.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%224.08%22%20y%3D%227.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%230a84ff%22/%3E%3Crect%20x%3D%226.08%22%20y%3D%222.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%226.08%22%20y%3D%223.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%226.08%22%20y%3D%224.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%226.08%22%20y%3D%225.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%226.08%22%20y%3D%226.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%226.08%22%20y%3D%227.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%227.08%22%20y%3D%222.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%227.08%22%20y%3D%223.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%227.08%22%20y%3D%224.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%227.08%22%20y%3D%225.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%227.08%22%20y%3D%226.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3Crect%20x%3D%227.08%22%20y%3D%227.08%22%20width%3D%22.84%22%20height%3D%22.84%22%20rx%3D%22.2%22%20fill%3D%22%2330d158%22/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#000; --fg:#fff; --dim:#8a8a8a; --card:#141414; --line:#2a2a2a; --a:#ff3b30; --b:#0a84ff; --c:#ffd60a; --d:#30d158; --accent:#ff9f0a; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:16px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display:flex; flex-direction:column; min-height:100%; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .wrap { width:100%; max-width:560px; margin:0 auto; display:flex; flex-direction:column; flex:1; }
+  header { display:flex; align-items:center; gap:10px; padding:14px 16px 6px; }
+  .logo { width:26px; height:26px; flex:none; }
+  header h1 { font-size:20px; margin:0; letter-spacing:.08em; }
+  header small { margin-left:auto; color:var(--dim); font-size:12px; text-align:right; }
+  .pill { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--dim); }
+  .pill::before { content:""; width:8px; height:8px; border-radius:50%; background:#555; }
+  .pill.live::before { background:var(--d); } .pill.wait::before { background:var(--accent); }
+  .nick { margin:4px 16px 8px; display:flex; gap:8px; }
+  input, select { background:var(--card); border:1px solid var(--line); color:var(--fg); border-radius:12px; padding:12px; font-size:16px; }
+  .nick input { flex:1; }
+  .me { margin:4px 16px 8px; text-align:center; color:var(--dim); font-size:14px; } .me b { color:var(--fg); }
+  .me button { background:none; border:0; color:var(--accent); font-size:14px; text-decoration:underline; padding:0 4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:10px 0 0; }
+  .chip { background:#262626; border:1px solid var(--line); border-radius:999px; padding:5px 11px; font-size:14px; color:var(--fg); }
+  .chip.new { border-color:var(--d); color:var(--d); }
+  nav { display:flex; margin:4px 16px; background:var(--card); border-radius:14px; padding:4px; }
+  nav button { flex:1; border:0; background:none; color:var(--dim); padding:10px 4px; border-radius:10px; font-size:15px; font-weight:600; }
+  nav button.on { background:#2a2a2a; color:var(--fg); }
+  nav button:disabled { opacity:.3; }
+  main { flex:1; display:flex; flex-direction:column; padding:12px 16px 16px; }
+  .hint { color:var(--dim); text-align:center; margin:4px 0 12px; font-size:14px; }
+  .q { font-size:22px; font-weight:800; text-align:center; margin:2px 0 10px; }
+  .timer { text-align:center; font-size:40px; font-weight:800; color:var(--accent); margin:0 0 8px; font-variant-numeric:tabular-nums; }
+  .grid { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:12px; min-height:300px; }
+  .opt { border:0; border-radius:20px; color:#000; font-size:40px; font-weight:800; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:8px; transition:transform .08s, opacity .2s; overflow:hidden; }
+  .opt:active { transform:scale(.96); }
+  .opt span { font-size:15px; font-weight:700; opacity:.85; overflow-wrap:anywhere; text-align:center; }
+  .opt.A { background:var(--a); color:#fff; } .opt.B { background:var(--b); color:#fff; } .opt.C { background:var(--c); } .opt.D { background:var(--d); }
+  .opt.dim, .opt:disabled { opacity:.25; } .opt.sel { opacity:1; outline:4px solid #fff; outline-offset:-4px; }
+  .opt.gone { display:none; }
+  .res { display:flex; flex-direction:column; gap:10px; margin:6px 0; }
+  .res .row { display:grid; grid-template-columns:28px 1fr 48px; gap:8px; align-items:center; }
+  .res .bar { height:26px; border-radius:8px; background:#222; position:relative; overflow:hidden; }
+  .res .bar i { position:absolute; inset:0 auto 0 0; border-radius:8px; }
+  .res .bar b { position:relative; padding:0 8px; font-size:13px; line-height:26px; white-space:nowrap; text-shadow:0 1px 2px #000; }
+  .res .pc { text-align:right; font-weight:800; }
+  .res .row.win .pc { color:var(--d); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; text-align:center; margin:8px 0; }
+  .card h2 { margin:0 0 6px; font-size:20px; } .card p { margin:0; color:var(--dim); }
+  textarea { width:100%; min-height:120px; background:var(--card); border:1px solid var(--line); color:var(--fg); border-radius:16px; padding:14px; font-size:18px; resize:none; }
+  .count { text-align:right; color:var(--dim); font-size:13px; margin:6px 2px 12px; }
+  .big { width:100%; border:0; border-radius:18px; padding:18px; font-size:18px; font-weight:700; background:var(--accent); color:#000; }
+  .big:disabled { opacity:.4; }
+  .toast { position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#fff; color:#000; padding:12px 18px; border-radius:14px; font-weight:700; opacity:0; transition:opacity .25s; pointer-events:none; max-width:90vw; text-align:center; z-index:9; }
+  .toast.show { opacity:1; } .toast.err { background:var(--a); color:#fff; }
+  .err-page { padding:40px 24px; text-align:center; color:var(--dim); }
+  footer { color:#555; font-size:11px; text-align:center; padding:8px 16px 12px; }
+  footer button { background:none; border:0; color:#888; text-decoration:underline; font-size:12px; padding:6px; }
+  /* organiser */
+  .seg { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:4px 16px 10px; }
+  .seg button { border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:12px; padding:10px 2px; font-size:13px; font-weight:700; }
+  .seg button.on { background:var(--accent); color:#000; border-color:var(--accent); }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 16px 8px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px; text-align:center; }
+  .stat b { display:block; font-size:24px; } .stat span { font-size:12px; color:var(--dim); }
+  .row2 { display:flex; gap:8px; margin:8px 0; } .row2 > * { flex:1; }
+  .btn { border:0; border-radius:14px; padding:14px; font-size:16px; font-weight:700; background:#2a2a2a; color:var(--fg); }
+  .btn.go { background:var(--d); color:#000; } .btn.stop { background:var(--a); color:#fff; } .btn.main { background:var(--accent); color:#000; }
+  .btn:disabled { opacity:.35; }
+  .pending { animation:pulse 1s ease-in-out infinite; } .seg button.pending { opacity:.6; }
+  @keyframes pulse { 50% { opacity:.45; } }
+  .list { display:flex; flex-direction:column; gap:8px; margin:6px 0; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; display:flex; gap:10px; align-items:center; }
+  .item .tx { flex:1; text-align:left; overflow-wrap:anywhere; } .item .tx small { display:block; color:var(--dim); }
+  .item button { border:0; border-radius:10px; padding:10px 12px; font-weight:800; font-size:16px; }
+  .ok { background:var(--d); color:#000; } .no { background:#333; color:#fff; }
+  .label { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:.06em; margin:12px 0 4px; text-align:left; }
+  .link { word-break:break-all; color:var(--dim); font-size:13px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg class="logo" viewBox="0 0 8 8" aria-hidden="true"><rect x="0.08" y="4.08" width=".84" height=".84" rx=".2" fill="#ff3b30"/><rect x="0.08" y="5.08" width=".84" height=".84" rx=".2" fill="#ff3b30"/><rect x="0.08" y="6.08" width=".84" height=".84" rx=".2" fill="#ff3b30"/><rect x="0.08" y="7.08" width=".84" height=".84" rx=".2" fill="#ff3b30"/><rect x="1.08" y="4.08" width=".84" height=".84" rx=".2" fill="#ff3b30"/><rect x="1.08" y="5.08" width=".84" height=".84" rx=".2" fill="#ff3b30"/><rect x="1.08" y="6.08" width=".84" height=".84" rx=".2" fill="#ff3b30"/><rect x="1.08" y="7.08" width=".84" height=".84" rx=".2" fill="#ff3b30"/><rect x="3.08" y="0.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="3.08" y="1.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="3.08" y="2.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="3.08" y="3.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="3.08" y="4.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="3.08" y="5.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="3.08" y="6.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="3.08" y="7.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="4.08" y="0.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="4.08" y="1.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="4.08" y="2.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="4.08" y="3.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="4.08" y="4.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="4.08" y="5.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="4.08" y="6.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="4.08" y="7.08" width=".84" height=".84" rx=".2" fill="#0a84ff"/><rect x="6.08" y="2.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="6.08" y="3.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="6.08" y="4.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="6.08" y="5.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="6.08" y="6.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="6.08" y="7.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="7.08" y="2.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="7.08" y="3.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="7.08" y="4.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="7.08" y="5.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="7.08" y="6.08" width=".84" height=".84" rx=".2" fill="#30d158"/><rect x="7.08" y="7.08" width=".84" height=".84" rx=".2" fill="#30d158"/></svg>
+  <h1>CROWD</h1>
+  <small><span id="room"></span><br><span class="pill" id="pill"></span></small>
+</header>
+
+<!-- guests -->
+<div id="app" hidden>
+  <div class="me" id="me"><span id="me-l"></span> <b id="me-n"></b> <button id="me-c"></button></div>
+  <nav>
+    <button data-tab="vote" class="on" id="t-vote"></button>
+    <button data-tab="msg" id="t-msg"></button>
+  </nav>
+  <main>
+    <section id="wait" hidden><div class="card"><h2 id="w-title"></h2><p id="w-text"></p><div class="chips" id="w-chips"></div></div></section>
+    <section id="vote">
+      <p class="q" id="q" hidden></p>
+      <p class="timer" id="timer" hidden></p>
+      <p class="hint" id="h-vote"></p>
+      <div class="grid" id="grid">
+        <button class="opt A" data-a="0">▲<span>A</span></button>
+        <button class="opt B" data-a="1">◆<span>B</span></button>
+        <button class="opt C" data-a="2">●<span>C</span></button>
+        <button class="opt D" data-a="3">■<span>D</span></button>
+      </div>
+      <div class="res" id="res" hidden></div>
+      <div id="gboard" hidden><div class="label" id="gb-t"></div><div class="list" id="gb-l"></div></div>
+      <p class="hint" id="nxt" hidden></p>
+    </section>
+    <section id="msg" hidden>
+      <p class="hint" id="h-msg"></p>
+      <textarea id="text" maxlength="60"></textarea>
+      <div class="count"><span id="left">60</span></div>
+      <button class="big" id="send"></button>
+    </section>
+  </main>
+</div>
+
+<!-- name first: everyone plays under a name -->
+<div id="namebox" hidden>
+  <main>
+    <div class="card"><h2 id="n-title"></h2><p id="n-text"></p></div>
+    <input id="nick" maxlength="12" autocomplete="nickname" autocapitalize="words" style="text-align:center;font-size:22px">
+    <button class="big" id="n-go" style="margin-top:12px"></button>
+    <div class="chips" id="n-chips"></div>
+  </main>
+</div>
+
+<!-- organiser -->
+<div id="host" hidden>
+  <div class="stats">
+    <div class="stat"><b id="s-ph">–</b><span id="l-ph"></span></div>
+    <div class="stat"><b id="s-mode">–</b><span id="l-mode"></span></div>
+    <div class="stat"><b id="s-q">–</b><span id="l-q"></span></div>
+  </div>
+  <div class="seg" id="seg">
+    <button data-m="lobby"></button><button data-m="poll"></button><button data-m="quiz"></button><button data-m="wall"></button>
+  </div>
+  <main>
+    <section id="hs-lobby">
+      <div class="card"><h2 id="hl-title"></h2><p id="hl-text"></p></div>
+      <div class="label" id="hl-pl"></div>
+      <div class="chips" id="h-chips" style="justify-content:flex-start;margin:0 0 12px"></div>
+      <div class="label" id="hl-link"></div>
+      <div class="item"><div class="tx link" id="guest-link"></div><button class="no" id="copy">⧉</button></div>
+    </section>
+    <section id="hs-vote" hidden>
+      <div class="label" id="hv-pick"></div>
+      <select id="qsel" style="width:100%"></select>
+      <p class="q" id="hq"></p>
+      <p class="timer" id="htimer" hidden></p>
+      <div class="res" id="hres"></div>
+      <p class="hint" id="hnext" hidden></p>
+      <div class="row2"><button class="btn main" id="act"></button><button class="btn" id="qr"></button></div>
+      <button class="btn" id="autob" hidden style="width:100%;margin-top:8px"></button>
+      <div id="board" hidden><div class="label" id="hv-board"></div><div class="list" id="blist"></div></div>
+    </section>
+    <section id="hs-wall" hidden>
+      <div class="label" id="hw-wait"></div>
+      <div class="list" id="queue"></div>
+      <div class="label" id="hw-shown"></div>
+      <div class="list" id="shown"></div>
+    </section>
+    <p class="hint" id="hleft" hidden></p>
+  </main>
+</div>
+
+<!-- PIN -->
+<div id="pinbox" hidden>
+  <main>
+    <div class="card"><h2 id="p-title"></h2><p id="p-text"></p></div>
+    <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" style="text-align:center;font-size:28px;letter-spacing:.3em">
+    <div class="row2"><button class="btn" id="p-back"></button><button class="btn main" id="p-go"></button></div>
+  </main>
+</div>
+
+<div id="bad" class="err-page" hidden></div>
+<footer><span id="foot"></span><br><button id="tohost" hidden></button></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+// Crowd, the phone side. Guests send one small message per action to the room's ntfy.sh topic; the BUSY Bar reads them.
+// The page also listens to "<room>s", where the bar says what it shows, so guests see only what matters now. The
+// organiser (link with the PIN, or the PIN typed in) sends commands on "<room>h<PIN>" and gets the bar's answers on
+// "<room>v<PIN>"; guests never see either.
+const T = {
+  en: { won:"Well done! Right answer:", lost:"Missed! Right answer:", hvote2:"Tap your answer. Only your first answer counts.", busy:"Too many requests from this Wi-Fi right now. Wait a minute and try again, or use mobile data.", quota:"This Wi-Fi has used up today's free ntfy.sh messages (250 a day per network). Switch to mobile data to keep playing.", nick:"Your name or nickname", vote:"Vote", msg:"Message", hvote:"Read the question on the BUSY Bar, then tap your answer. Only your first answer counts.", hmsg:"Your message goes up on the BUSY Bar once the host approves it.", hmsg2:"Your message goes straight up on the BUSY Bar.", send:"Send", sent:"Sent! Look at the BUSY Bar", voted:"Vote sent:", err:"Not sent. Check your connection and try again.", bad:"This link is incomplete. Scan the QR code on the BUSY Bar again.", empty:"Write something first.", foot:"Messages go through ntfy.sh to this BUSY Bar only.",
+    live:"Live", connecting:"Connecting…", free:"Free mode", waitT:"Hang on!", waitL:"The host will start in a moment. Keep this page open.", ready:"Get ready…", yours:"Your answer:", closed:"Votes are closed", right:"Right answer", boardT:"Leaderboard", boardX:"The scores are on the BUSY Bar.",     host:"Host", tohost:"I'm the host", pinT:"Host", pinX:"Type the 6-digit PIN shown on the BUSY Bar (hold START in its menu).", back:"Back", open:"Open", badpin:"The PIN has 6 digits.",
+    phones:"phones", mode:"mode", question:"question", m_lobby:"Menu", m_poll:"Poll", m_quiz:"Quiz", m_wall:"Wall",     hlT:"Everyone in?", hlX:"Guests scan the QR code on the BUSY Bar. Pick a mode above to start.", hlLink:"Guest link", copied:"Link copied",
+    pick:"Question", a_open:"Open the vote", a_close:"Close the vote", a_next:"Next question", a_board:"Show the scores", a_quick:"New vote", qr:"QR on the bar", noQ:"Quick A/B/C/D vote (no questions in the settings)",
+    waiting:"Waiting for you", shown:"On the wall", none:"Nothing yet", offbar:"The BUSY Bar is not answering. Is Crowd open on it, with Wi-Fi?", scoresIn:"Scores in", nextIn:"Next question in", a_pause:"Pause the auto quiz", a_resume:"Resume the auto quiz", nameT:"What's your name?", nameX:"Everyone plays under a name: it shows on the BUSY Bar and to the other players.", letsgo:"Let's go!", playingAs:"Playing as", change:"change", here:"Already here:", players:"players", needName:"Type your name first.", finalT:"Final scores", a_again:"Play again", you:"You", pts:"pts", anon:"Guest", hostOk:"Connected to the BUSY Bar", left:"messages left today on the BUSY Bar's network (free ntfy.sh limit)", qbar:"The BUSY Bar's network has used up today's free ntfy.sh messages: the bar can't send updates until tomorrow. Votes from phones on mobile data still reach it." },
+  fr: { won:"Bravo ! Bonne réponse :", lost:"Raté ! Bonne réponse :", hvote2:"Touche ta réponse. Seule ta première réponse compte.", busy:"Trop de requêtes depuis ce Wi-Fi pour l'instant. Attends une minute et réessaie, ou passe en données mobiles.", quota:"Ce Wi-Fi a utilisé tous les messages gratuits ntfy.sh du jour (250 par jour et par réseau). Passe en données mobiles pour continuer.", nick:"Ton prénom ou pseudo", vote:"Voter", msg:"Message", hvote:"Lis la question sur la BUSY Bar, puis touche ta réponse. Seule ta première réponse compte.", hmsg:"Ton message s'affiche sur la BUSY Bar dès que l'hôte l'accepte.", hmsg2:"Ton message s'affiche tout de suite sur la BUSY Bar.", send:"Envoyer", sent:"Envoyé ! Regarde la BUSY Bar", voted:"Vote envoyé :", err:"Pas envoyé. Vérifie ta connexion et réessaie.", bad:"Ce lien est incomplet. Scanne de nouveau le QR code de la BUSY Bar.", empty:"Écris d'abord quelque chose.", foot:"Les messages passent par ntfy.sh, vers cette BUSY Bar seulement.",
+    live:"En direct", connecting:"Connexion…", free:"Mode libre", waitT:"Patiente !", waitL:"L'organisateur va lancer le jeu. Garde cette page ouverte.", ready:"Prépare-toi…", yours:"Ta réponse :", closed:"Les votes sont fermés", right:"Bonne réponse", boardT:"Classement", boardX:"Les scores sont sur la BUSY Bar.",     host:"Orga", tohost:"Je suis l'organisateur", pinT:"Organisateur", pinX:"Tape le code à 6 chiffres affiché sur la BUSY Bar (appui long sur START dans son menu).", back:"Retour", open:"Valider", badpin:"Le code a 6 chiffres.",
+    phones:"téléphones", mode:"mode", question:"question", m_lobby:"Menu", m_poll:"Sondage", m_quiz:"Quiz", m_wall:"Mur",     hlT:"Tout le monde est là ?", hlX:"Les invités scannent le QR code de la BUSY Bar. Choisis un mode ci-dessus pour commencer.", hlLink:"Lien invités", copied:"Lien copié",
+    pick:"Question", a_open:"Ouvrir le vote", a_close:"Fermer le vote", a_next:"Question suivante", a_board:"Voir les scores", a_quick:"Nouveau vote", qr:"QR sur la barre", noQ:"Vote rapide A/B/C/D (aucune question dans les réglages)",
+    waiting:"En attente", shown:"Sur le mur", none:"Rien pour l'instant", offbar:"La BUSY Bar ne répond pas. Crowd est-il ouvert dessus, avec le Wi-Fi ?", scoresIn:"Scores dans", nextIn:"Question suivante dans", a_pause:"Mettre le quiz auto en pause", a_resume:"Reprendre le quiz auto", nameT:"Comment tu t'appelles ?", nameX:"Chacun joue avec un prénom ou un pseudo : il s'affiche sur la BUSY Bar et chez les autres joueurs.", letsgo:"C'est parti !", playingAs:"Tu joues en tant que", change:"changer", here:"Déjà là :", players:"joueurs", needName:"Écris d'abord ton prénom.", finalT:"Classement final", a_again:"Rejouer", you:"Toi", pts:"pts", anon:"Invité", hostOk:"Connecté à la BUSY Bar", left:"messages restants aujourd'hui sur le réseau de la BUSY Bar (limite gratuite de ntfy.sh)", qbar:"Le réseau de la BUSY Bar a utilisé tous les messages gratuits ntfy.sh du jour : la barre ne peut plus envoyer de mises à jour avant demain. Les votes des téléphones en données mobiles lui arrivent encore." },
+  es: { won:"¡Bien! Respuesta correcta:", lost:"¡Fallaste! Respuesta correcta:", hvote2:"Toca tu respuesta. Solo cuenta tu primera respuesta.", busy:"Demasiadas peticiones desde este Wi-Fi ahora mismo. Espera un minuto y vuelve a intentarlo, o usa tus datos móviles.", quota:"Este Wi-Fi ha gastado los mensajes gratis de ntfy.sh de hoy (250 al día por red). Usa tus datos móviles para seguir jugando.", nick:"Tu nombre o apodo", vote:"Votar", msg:"Mensaje", hvote:"Lee la pregunta en la BUSY Bar y toca tu respuesta. Solo cuenta tu primera respuesta.", hmsg:"Tu mensaje sale en la BUSY Bar cuando el anfitrión lo acepta.", hmsg2:"Tu mensaje sale enseguida en la BUSY Bar.", send:"Enviar", sent:"¡Enviado! Mira la BUSY Bar", voted:"Voto enviado:", err:"No se envió. Revisa tu conexión y vuelve a intentarlo.", bad:"Este enlace está incompleto. Escanea otra vez el código QR de la BUSY Bar.", empty:"Escribe algo primero.", foot:"Los mensajes pasan por ntfy.sh solo hacia esta BUSY Bar.",
+    live:"En directo", connecting:"Conectando…", free:"Modo libre", waitT:"¡Un momento!", waitL:"El anfitrión empezará enseguida. Deja esta página abierta.", ready:"Prepárate…", yours:"Tu respuesta:", closed:"Votación cerrada", right:"Respuesta correcta", boardT:"Clasificación", boardX:"Las puntuaciones están en la BUSY Bar.",     host:"Anfitrión", tohost:"Soy el anfitrión", pinT:"Anfitrión", pinX:"Escribe el PIN de 6 cifras de la BUSY Bar (mantén START en su menú).", back:"Volver", open:"Entrar", badpin:"El PIN tiene 6 cifras.",
+    phones:"móviles", mode:"modo", question:"pregunta", m_lobby:"Menú", m_poll:"Encuesta", m_quiz:"Quiz", m_wall:"Muro",     hlT:"¿Están todos?", hlX:"Los invitados escanean el código QR de la BUSY Bar. Elige un modo arriba para empezar.", hlLink:"Enlace de invitados", copied:"Enlace copiado",
+    pick:"Pregunta", a_open:"Abrir la votación", a_close:"Cerrar la votación", a_next:"Siguiente pregunta", a_board:"Ver puntuaciones", a_quick:"Nueva votación", qr:"QR en la barra", noQ:"Votación rápida A/B/C/D (sin preguntas en los ajustes)",
+    waiting:"Esperando", shown:"En el muro", none:"Nada todavía", offbar:"La BUSY Bar no responde. ¿Está Crowd abierto en ella, con Wi-Fi?", scoresIn:"Puntuaciones en", nextIn:"Siguiente pregunta en", a_pause:"Pausar el quiz automático", a_resume:"Reanudar el quiz automático", nameT:"¿Cómo te llamas?", nameX:"Cada uno juega con un nombre: sale en la BUSY Bar y lo ven los demás jugadores.", letsgo:"¡Vamos!", playingAs:"Juegas como", change:"cambiar", here:"Ya están:", players:"jugadores", needName:"Escribe tu nombre primero.", finalT:"Clasificación final", a_again:"Jugar otra vez", you:"Tú", pts:"pts", anon:"Invitado", hostOk:"Conectado a la BUSY Bar", left:"mensajes restantes hoy en la red de la BUSY Bar (límite gratis de ntfy.sh)", qbar:"La red de la BUSY Bar ha gastado los mensajes gratis de ntfy.sh de hoy: la barra no puede enviar novedades hasta mañana. Los votos de móviles con datos aún le llegan." },
+  de: { won:"Super! Richtige Antwort:", lost:"Daneben! Richtige Antwort:", hvote2:"Tippe deine Antwort. Nur deine erste Antwort zählt.", busy:"Gerade zu viele Anfragen aus diesem WLAN. Warte eine Minute und versuch es nochmal, oder nutze mobile Daten.", quota:"Dieses WLAN hat die kostenlosen ntfy.sh-Nachrichten für heute aufgebraucht (250 pro Tag und Netz). Nutze mobile Daten, um weiterzuspielen.", nick:"Dein Name oder Spitzname", vote:"Abstimmen", msg:"Nachricht", hvote:"Lies die Frage auf der BUSY Bar und tippe deine Antwort. Nur deine erste Antwort zählt.", hmsg:"Deine Nachricht erscheint auf der BUSY Bar, sobald der Gastgeber sie freigibt.", hmsg2:"Deine Nachricht erscheint sofort auf der BUSY Bar.", send:"Senden", sent:"Gesendet! Schau auf die BUSY Bar", voted:"Stimme gesendet:", err:"Nicht gesendet. Prüfe die Verbindung und versuch es nochmal.", bad:"Dieser Link ist unvollständig. Scanne den QR-Code der BUSY Bar erneut.", empty:"Schreib zuerst etwas.", foot:"Nachrichten gehen über ntfy.sh nur an diese BUSY Bar.",
+    live:"Live", connecting:"Verbinde…", free:"Freier Modus", waitT:"Gleich geht's los!", waitL:"Der Gastgeber startet gleich. Lass diese Seite offen.", ready:"Mach dich bereit…", yours:"Deine Antwort:", closed:"Abstimmung beendet", right:"Richtige Antwort", boardT:"Rangliste", boardX:"Die Punkte stehen auf der BUSY Bar.",     host:"Host", tohost:"Ich bin der Gastgeber", pinT:"Gastgeber", pinX:"Gib die 6-stellige PIN der BUSY Bar ein (START im Menü lange drücken).", back:"Zurück", open:"Öffnen", badpin:"Die PIN hat 6 Ziffern.",
+    phones:"Handys", mode:"Modus", question:"Frage", m_lobby:"Menü", m_poll:"Umfrage", m_quiz:"Quiz", m_wall:"Wand",     hlT:"Alle da?", hlX:"Die Gäste scannen den QR-Code der BUSY Bar. Wähle oben einen Modus zum Starten.", hlLink:"Link für Gäste", copied:"Link kopiert",
+    pick:"Frage", a_open:"Abstimmung öffnen", a_close:"Abstimmung schließen", a_next:"Nächste Frage", a_board:"Punkte zeigen", a_quick:"Neue Abstimmung", qr:"QR auf der Bar", noQ:"Schnelle A/B/C/D-Abstimmung (keine Fragen in den Einstellungen)",
+    waiting:"Wartet auf dich", shown:"Auf der Wand", none:"Noch nichts", offbar:"Die BUSY Bar antwortet nicht. Ist Crowd darauf offen, mit WLAN?", scoresIn:"Punkte in", nextIn:"Nächste Frage in", a_pause:"Auto-Quiz pausieren", a_resume:"Auto-Quiz fortsetzen", nameT:"Wie heißt du?", nameX:"Alle spielen mit einem Namen: Er erscheint auf der BUSY Bar und bei den anderen.", letsgo:"Los geht's!", playingAs:"Du spielst als", change:"ändern", here:"Schon da:", players:"Spieler", needName:"Gib zuerst deinen Namen ein.", finalT:"Endstand", a_again:"Nochmal spielen", you:"Du", pts:"Pkt.", anon:"Gast", hostOk:"Mit der BUSY Bar verbunden", left:"Nachrichten heute noch im Netz der BUSY Bar (kostenloses ntfy.sh-Limit)", qbar:"Das Netz der BUSY Bar hat die kostenlosen ntfy.sh-Nachrichten für heute aufgebraucht: Die Bar kann bis morgen nichts mehr senden. Stimmen von Handys mit mobilen Daten kommen noch an." },
+  it: { won:"Bravo! Risposta giusta:", lost:"Sbagliato! Risposta giusta:", hvote2:"Tocca la tua risposta. Conta solo la tua prima risposta.", busy:"Troppe richieste da questo Wi-Fi in questo momento. Aspetta un minuto e riprova, o usa i dati mobili.", quota:"Questo Wi-Fi ha finito i messaggi gratuiti di ntfy.sh di oggi (250 al giorno per rete). Usa i dati mobili per continuare.", nick:"Il tuo nome o soprannome", vote:"Vota", msg:"Messaggio", hvote:"Leggi la domanda sulla BUSY Bar, poi tocca la tua risposta. Conta solo la tua prima risposta.", hmsg:"Il tuo messaggio appare sulla BUSY Bar appena l'organizzatore lo approva.", hmsg2:"Il tuo messaggio appare subito sulla BUSY Bar.", send:"Invia", sent:"Inviato! Guarda la BUSY Bar", voted:"Voto inviato:", err:"Non inviato. Controlla la connessione e riprova.", bad:"Questo link è incompleto. Scansiona di nuovo il codice QR della BUSY Bar.", empty:"Scrivi prima qualcosa.", foot:"I messaggi passano da ntfy.sh solo verso questa BUSY Bar.",
+    live:"In diretta", connecting:"Connessione…", free:"Modalità libera", waitT:"Un attimo!", waitL:"L'organizzatore inizierà tra poco. Tieni aperta questa pagina.", ready:"Preparati…", yours:"La tua risposta:", closed:"Votazione chiusa", right:"Risposta giusta", boardT:"Classifica", boardX:"I punteggi sono sulla BUSY Bar.",     host:"Organizzatore", tohost:"Sono l'organizzatore", pinT:"Organizzatore", pinX:"Scrivi il PIN di 6 cifre della BUSY Bar (tieni premuto START nel suo menu).", back:"Indietro", open:"Entra", badpin:"Il PIN ha 6 cifre.",
+    phones:"telefoni", mode:"modo", question:"domanda", m_lobby:"Menu", m_poll:"Sondaggio", m_quiz:"Quiz", m_wall:"Bacheca",     hlT:"Ci sono tutti?", hlX:"Gli ospiti scansionano il codice QR della BUSY Bar. Scegli un modo qui sopra per iniziare.", hlLink:"Link per gli ospiti", copied:"Link copiato",
+    pick:"Domanda", a_open:"Apri il voto", a_close:"Chiudi il voto", a_next:"Domanda successiva", a_board:"Mostra i punteggi", a_quick:"Nuovo voto", qr:"QR sulla barra", noQ:"Voto rapido A/B/C/D (nessuna domanda nelle impostazioni)",
+    waiting:"In attesa", shown:"Sulla bacheca", none:"Ancora niente", offbar:"La BUSY Bar non risponde. Crowd è aperto, con il Wi-Fi?", scoresIn:"Punteggi tra", nextIn:"Prossima domanda tra", a_pause:"Metti in pausa il quiz automatico", a_resume:"Riprendi il quiz automatico", nameT:"Come ti chiami?", nameX:"Ognuno gioca con un nome: appare sulla BUSY Bar e agli altri giocatori.", letsgo:"Si parte!", playingAs:"Giochi come", change:"cambia", here:"Già qui:", players:"giocatori", needName:"Scrivi prima il tuo nome.", finalT:"Classifica finale", a_again:"Gioca ancora", you:"Tu", pts:"pt", anon:"Ospite", hostOk:"Connesso alla BUSY Bar", left:"messaggi rimasti oggi sulla rete della BUSY Bar (limite gratuito di ntfy.sh)", qbar:"La rete della BUSY Bar ha finito i messaggi gratuiti di ntfy.sh di oggi: la barra non può inviare aggiornamenti fino a domani. I voti dai telefoni con i dati mobili arrivano ancora." },
+};
+const $ = (id) => document.getElementById(id);
+const COLORS = ["var(--a)", "var(--b)", "var(--c)", "var(--d)"], SHAPES = ["▲", "◆", "●", "■"], LET = "ABCD";
+// The link is …/#<room>.<lang>[.<PIN>][@<server>]: the room is the bar's secret topic; the PIN makes this phone the
+// organiser's; the server, when there is one, is the ntfy server the bar uses instead of ntfy.sh (host and path).
+const hash = decodeURIComponent(location.hash.slice(1));
+const at = hash.indexOf("@");
+const serverPart = at >= 0 ? hash.slice(at + 1) : "";
+const parts = (at >= 0 ? hash.slice(0, at) : hash).split(".");
+const SERVER = /^[A-Za-z0-9.-]+(:\d+)?(\/[A-Za-z0-9._~-]+)*\/?$/.test(serverPart) ? "https://" + serverPart.replace(/\/$/, "") + "/" : "https://ntfy.sh/";
+const serverTag = at >= 0 ? "@" + serverPart : "";
+const topic = parts[0] || "", hashLang = parts[1] || "";
+let pin = /^\d{6}$/.test(parts[2] || "") ? parts[2] : "";
+const lang = T[hashLang] ? hashLang : (T[(navigator.language || "en").slice(0, 2)] ? (navigator.language || "en").slice(0, 2) : "en");
+const t = T[lang];
+document.documentElement.lang = lang;
+$("foot").textContent = t.foot;
+
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+let uid = store.get("crowd_uid");
+if (!uid) { uid = Math.random().toString(36).slice(2, 10); store.set("crowd_uid", uid); }
+// The BUSY Bar draws ASCII only: accents are dropped here, where the browser can do it.
+const ascii = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[^\x20-\x7e]/g, "").replace(/\s+/g, " ").trim();
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nowS = () => Date.now() / 1000;
+/** A player without a name (an older page): named like the BUSY Bar names it, "Guest" and 3 letters of its id. */
+const anonName = (u) => t.anon + " " + String(u).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 3).toUpperCase();
+
+let toastTimer = 0;
+function toast(text, err, long) {
+  const el = $("toast"); el.textContent = text; el.className = "toast show" + (err ? " err" : "");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (el.className = "toast"), long ? 8000 : 2200);
+}
+// ntfy.sh's free limits are per internet address, and every phone on one Wi-Fi shares one address: 250 messages a day,
+// and a few requests a second. A refusal says which: "quota" (wait for tomorrow, or use mobile data) or too fast.
+function post(to, body, quiet) {
+  return fetch(SERVER + to, { method: "POST", body: JSON.stringify(body) })
+    .then((r) => r.ok ? true : r.text().then((x) => { throw new Error(r.status === 429 ? (/quota|daily/i.test(x) ? "quota" : "busy") : String(r.status)); }))
+    .catch((e) => {
+      const why = e && e.message;
+      if (!quiet || why === "quota") toast(why === "quota" ? t.quota : why === "busy" ? t.busy : t.err, true, why === "quota");
+      return false;
+    });
+}
+/** Listens to one or more topics (comma-separated): from `since` ("latest": the last message), then each new one. */
+function listen(to, onMsg, onState, since) {
+  if (!window.EventSource) { onState("none"); return null; }
+  const es = new EventSource(SERVER + to + "/sse?since=" + (since || "latest"));
+  es.onopen = () => onState("open");
+  es.onerror = () => onState(es.readyState === 2 ? "closed" : "error"); // 2: refused (429…), no retry
+  es.onmessage = (e) => {
+    try { const ev = JSON.parse(e.data); if (ev.event === "message") onMsg(JSON.parse(ev.message), ev.time, ev.topic); } catch {}
+  };
+  return es;
+}
+function results(el, opts, res, right, counts) {
+  const best = Math.max(0, ...res);
+  el.innerHTML = opts.map((o, i) => {
+    const win = right >= 0 ? i === right : res[i] === best && best > 0;
+    const label = esc(o === LET[i] ? o : LET[i] + " · " + o) + (counts ? " (" + counts[i] + ")" : "");
+    return `<div class="row${win ? " win" : ""}"><div style="color:${COLORS[i]};font-size:20px;text-align:center">${SHAPES[i]}</div><div class="bar"><i style="width:${res[i]}%;background:${COLORS[i]};opacity:${win || right < 0 ? 1 : .45}"></i><b>${label}</b></div><div class="pc">${res[i]}%</div></div>`;
+  }).join("");
+}
+
+
+// ------------------------------------------------------------------------------------------------------------- guests
+function startGuest() {
+  $("tohost").hidden = false; $("tohost").textContent = t.tohost;
+  $("nick").placeholder = t.nick;
+  $("nick").value = store.get("crowd_nick") || "";
+  $("n-title").textContent = t.nameT; $("n-text").textContent = t.nameX; $("n-go").textContent = t.letsgo;
+  $("me-l").textContent = t.playingAs; $("me-c").textContent = t.change;
+  $("t-vote").textContent = t.vote; $("t-msg").textContent = t.msg;
+  $("h-vote").textContent = t.hvote; $("h-msg").textContent = t.hmsg;
+  $("send").textContent = t.send; $("w-title").textContent = t.waitT; $("w-text").textContent = t.waitL;
+  document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  // everyone plays under a name: asked once, kept on the phone, changed with "change"
+  const go = () => {
+    const n = nick();
+    if (!n) { toast(t.needName, true); $("nick").focus(); return; }
+    store.set("crowd_nick", n); $("nick").value = n;
+    $("namebox").hidden = true; $("app").hidden = false; $("tohost").hidden = false;
+    $("me-n").textContent = n;
+    if (st) maybeJoin(); // otherwise once the bar's state (and its start time) is known, or after 6 s without it
+  };
+  $("n-go").addEventListener("click", go);
+  $("nick").addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  $("me-c").addEventListener("click", () => { $("app").hidden = true; $("namebox").hidden = false; $("nick").focus(); $("nick").select(); });
+  if (nick()) go(); else { $("namebox").hidden = false; $("app").hidden = true; }
+  setPill("wait", t.connecting);
+  // One connection for everything (ntfy.sh allows 30 per Wi-Fi): the bar's state, and the guests' "join" messages for
+  // the list of players. The last 3 hours: enough to find everyone who joined since the bar started.
+  let failures = 0;
+  listen(topic + "," + topic + "s", (m, time, from) => {
+    if (!m) return;
+    if (from === topic + "s") {
+      if (m.k === "state" && time >= stT) { st = m; stT = time; stAt = Date.now(); render(); joinSoon(); }
+    } else if (m.k === "join" && typeof m.u === "string") {
+      players[m.u] = { n: ascii(m.n || "").slice(0, 12) || anonName(m.u), time };
+      chips();
+    }
+  }, (x) => {
+    if (x === "open") failures = 0;
+    else if (++failures >= 3 || x === "none" || x === "closed") { st = null; render(); }
+  }, String(Math.floor(nowS()) - 3 * 3600));
+  setTimeout(() => { if (!st) { render(); maybeJoin(); } }, 6000);
+  setInterval(tick, 250);
+}
+let st = null, stT = 0, stAt = 0, tab = "vote", joining = false, joinTimer = 0;
+const players = {};
+// "here I am", so the bar counts this phone and the others see its name: once per bar start (bt) and name. Each
+// message counts against ntfy.sh's daily limit, so not at every visit.
+// 1.5 s after the first state: the replay of old states is over by then (and a steady stream of states can't delay it)
+function joinSoon() { if (!joinTimer) joinTimer = setTimeout(() => { joinTimer = 0; maybeJoin(); }, 1500); }
+function maybeJoin() {
+  const n = nick();
+  if (!n || joining || !$("namebox").hidden) return;
+  const key = topic + ":" + (st && st.bt || 0) + ":" + n;
+  if (store.get("crowd_joinkey") === key) return;
+  joining = true;
+  send({ k: "join" }, true).then((ok) => { if (ok) store.set("crowd_joinkey", key); }).finally(() => { joining = false; });
+}
+/** The players who joined since the bar started, newest first. */
+function playerList() {
+  const bt = (st && st.bt) || (hst && hst.bt) || (snap && snap.bt) || 0;
+  return Object.keys(players).filter((u) => players[u].time >= bt - 300).sort((a, b) => players[b].time - players[a].time).map((u) => ({ u, n: players[u].n, fresh: nowS() - players[u].time < 8 }));
+}
+function chipHtml(list, max) {
+  const shown = list.slice(0, max);
+  return shown.map((p) => `<span class="chip${p.fresh ? " new" : ""}">${esc(p.n)}</span>`).join("") + (list.length > max ? `<span class="chip">+${list.length - max}</span>` : "");
+}
+function chips() {
+  const list = playerList();
+  const head = list.length ? `<span class="chip" style="background:none;border:0;color:var(--dim)">${esc(t.here)} ${list.length}</span>` : "";
+  $("w-chips").innerHTML = head + chipHtml(list, 24);
+  $("n-chips").innerHTML = head + chipHtml(list, 24);
+  if ($("host").hidden === false) renderHost(false);
+}
+function send(body, quiet) { return post(topic, Object.assign({ v: 1, u: uid, n: nick() }, body), quiet); }
+function nick() { return ascii($("nick").value).slice(0, 12); }
+function setPill(cls, text) { $("pill").className = "pill " + cls; $("pill").textContent = text; }
+function showTab(name) {
+  tab = name;
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x.dataset.tab === name));
+  ["vote", "msg"].forEach((s) => ($(s).hidden = s !== name));
+  $("wait").hidden = true;
+}
+const voteKey = () => (st && st.qk ? topic + ":" + st.qk : "");
+function render() {
+  const navBtns = document.querySelectorAll("nav button");
+  if (!st) {
+    // free mode: no word from the bar (it could not send its state, or the live feed can't be reached): everything is open
+    setPill("", t.free);
+    navBtns.forEach((b) => (b.disabled = false));
+    $("q").hidden = true; $("timer").hidden = true; $("res").hidden = true; $("grid").hidden = false;
+    document.querySelectorAll(".opt").forEach((b, i) => { b.disabled = false; b.classList.remove("gone", "dim", "sel"); b.querySelector("span").textContent = LET[i]; });
+    $("h-vote").textContent = t.hvote;
+    if ($("wait").hidden === false) showTab(tab);
+    return;
+  }
+  setPill("live", t.live);
+  const m = st.m;
+  const want = m === "poll" || m === "quiz" ? "vote" : m === "wall" ? "msg" : "";
+  navBtns.forEach((b) => (b.disabled = b.dataset.tab !== want));
+  if (!want) {
+    navBtns.forEach((b) => b.classList.remove("on"));
+    ["vote", "msg"].forEach((s) => ($(s).hidden = true));
+    $("wait").hidden = false;
+    return;
+  }
+  if (tab !== want || $(want).hidden) showTab(want);
+  if (want === "vote") renderVote();
+  if (want === "msg") $("h-msg").textContent = st.ap === false ? t.hmsg2 : t.hmsg;
+  tick();
+}
+function renderVote() {
+  const opts = Array.isArray(st.o) ? st.o : [];
+  $("q").hidden = !st.q; $("q").textContent = st.q || "";
+  const mine = store.get("crowd_vote:" + voteKey());
+  const open = st.p === "open" && !countingDown(); // a quiz question shows 3-2-1 first: the buttons unlock after it
+  $("gboard").hidden = true;
+  if (st.p === "board" && Array.isArray(st.sc)) {
+    // the leaderboard, like on the BUSY Bar: the top 5, and this phone's own line when it is further down
+    $("grid").hidden = true; $("res").hidden = true; $("timer").hidden = true; $("gboard").hidden = false;
+    $("q").hidden = true;
+    $("gb-t").textContent = st.fin ? t.finalT : t.boardT;
+    const me = nick(), mine = st.sc.findIndex((r) => r[0] === me);
+    const row = (r, i) => `<div class="item"${i === mine ? ' style="border-color:var(--accent)"' : ""}><div class="tx">${i + 1}. ${esc(r[0])}${i === mine ? " · " + esc(t.you) : ""}</div><b>${r[1]}</b></div>`;
+    $("gb-l").innerHTML = st.sc.slice(0, 5).map(row).join("") + (mine >= 5 ? row(st.sc[mine], mine) : "") || `<div class="item"><div class="tx">${esc(t.none)}</div></div>`;
+    $("h-vote").textContent = "";
+    return;
+  }
+  if (st.p === "closed" || st.p === "board") {
+    $("grid").hidden = true; $("res").hidden = false; $("timer").hidden = true;
+    results($("res"), opts, Array.isArray(st.res) ? st.res : opts.map(() => 0), typeof st.right === "number" ? st.right : -1);
+    const mine = store.get("crowd_vote:" + voteKey()), right = typeof st.right === "number" ? st.right : -1;
+    let hint = t.closed;
+    if (st.p === "board") hint = t.boardX;
+    else if (right >= 0 && mine !== null) hint = (Number(mine) === right ? t.won : t.lost) + " " + LET[right];
+    else if (right >= 0) hint = t.right + " : " + LET[right];
+    $("h-vote").textContent = hint;
+    return;
+  }
+  $("grid").hidden = false; $("res").hidden = true;
+  document.querySelectorAll(".opt").forEach((b, i) => {
+    b.classList.toggle("gone", i >= opts.length);
+    b.querySelector("span").textContent = opts[i] && opts[i] !== LET[i] ? LET[i] + " · " + opts[i] : LET[i];
+    b.disabled = !open || mine !== null;
+    b.classList.toggle("sel", mine === String(i));
+    b.classList.toggle("dim", mine !== null && mine !== String(i));
+  });
+  $("h-vote").textContent = !open ? t.ready : mine !== null ? t.yours + " " + LET[Number(mine)] : (st.q ? t.hvote2 : t.hvote);
+}
+const countingDown = () => !!(st && st.p === "open" && st.go && nowS() < st.go);
+let wasCounting = false;
+function tick() {
+  if (!st) return;
+  const cd = countingDown();
+  if (cd !== wasCounting) { wasCounting = cd; if (st.m === "poll" || st.m === "quiz") renderVote(); } // the 3-2-1 just ended
+  if (cd) { $("timer").hidden = false; $("timer").textContent = String(Math.ceil(st.go - nowS())); }
+  else if (st.p === "open" && st.end) { $("timer").hidden = false; $("timer").textContent = Math.max(0, Math.ceil(st.end - nowS())) + "s"; }
+  else $("timer").hidden = true;
+  // the auto quiz: when the scores, or the next question, come
+  const nx = st.nx && (st.p === "closed" || st.p === "board") ? Math.ceil(st.nx - nowS()) : 0;
+  $("nxt").hidden = !(nx > 0);
+  if (nx > 0) $("nxt").textContent = (st.p === "closed" ? t.scoresIn : t.nextIn) + " " + nx + "s";
+}
+
+// Vote: one tap per question; the BUSY Bar keeps each phone's first answer.
+document.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => {
+  const a = Number(b.dataset.a);
+  if (navigator.vibrate) navigator.vibrate(30);
+  if (st && voteKey()) { store.set("crowd_vote:" + voteKey(), String(a)); renderVote(); }
+  else {
+    document.querySelectorAll(".opt").forEach((x) => { x.classList.toggle("sel", x === b); x.classList.toggle("dim", x !== b); });
+    setTimeout(() => document.querySelectorAll(".opt").forEach((x) => x.classList.remove("dim", "sel")), 4000);
+  }
+  send({ k: "vote", a }).then((ok) => { if (ok) toast(t.voted + " " + LET[a]); });
+}));
+// Message: 60 characters, sent once.
+$("text").addEventListener("input", () => ($("left").textContent = String(60 - $("text").value.length)));
+$("send").addEventListener("click", () => {
+  const text = ascii($("text").value).slice(0, 60);
+  if (!text) return toast(t.empty, true);
+  $("send").disabled = true;
+  send({ k: "msg", t: text }).then((ok) => { $("send").disabled = false; if (ok) { $("text").value = ""; $("left").textContent = "60"; toast(t.sent); } });
+});
+// PIN form: "I'm the host" on a guest page
+$("tohost").addEventListener("click", () => {
+  $("app").hidden = true; $("namebox").hidden = true; $("tohost").hidden = true; $("pinbox").hidden = false;
+  $("p-title").textContent = t.pinT; $("p-text").textContent = t.pinX; $("p-back").textContent = t.back; $("p-go").textContent = t.open;
+  $("pin").focus();
+});
+$("p-back").addEventListener("click", () => { $("pinbox").hidden = true; $("tohost").hidden = false; if (nick() && store.get("crowd_nick")) $("app").hidden = false; else $("namebox").hidden = false; });
+$("p-go").addEventListener("click", () => {
+  const p = $("pin").value.replace(/\D/g, "");
+  if (p.length !== 6) return toast(t.badpin, true);
+  location.hash = `${topic}.${lang}.${p}${serverTag}`;
+  location.reload();
+});
+
+// ---------------------------------------------------------------------------------------------------------- organiser
+// The organiser's page reads three topics on one connection: the guests' messages (votes, wall messages, joins: it
+// counts them itself), the bar's state for the guests (mode, question, phase) and the bar's snapshots for the organiser
+// (questions, right answers, scores, the queue, the wall). The bar sends a snapshot only when that part changes, so a
+// vote costs one message (the guest's), not three: ntfy.sh takes 250 messages a day from one Wi-Fi.
+let snap = null, snapT = 0, hst = null, hstT = 0, freshAt = 0, helloAt = 0, openedAt = 0;
+const votes = [], notes = [], handled = new Set();
+function startHost() {
+  $("host").hidden = false;
+  const hostTopic = topic + "h" + pin;
+  $("l-ph").textContent = t.players; $("l-mode").textContent = t.mode; $("l-q").textContent = t.question;
+  document.querySelectorAll("#seg button").forEach((b) => { b.textContent = t["m_" + b.dataset.m]; b.addEventListener("click", () => { const v = view(); if (!v || v.m !== b.dataset.m) { wait(b); cmd("mode", b.dataset.m); } }); });
+  $("hl-title").textContent = t.hlT; $("hl-text").textContent = t.hlX; $("hl-link").textContent = t.hlLink;
+  const guest = location.href.split("#")[0] + "#" + topic + "." + lang + serverTag;
+  $("guest-link").textContent = guest;
+  $("copy").addEventListener("click", () => {
+    if (navigator.share) navigator.share({ url: guest }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(guest).then(() => toast(t.copied));
+  });
+  $("hv-pick").textContent = t.pick; $("qr").textContent = t.qr; $("hv-board").textContent = t.boardT;
+  $("hw-wait").textContent = t.waiting; $("hw-shown").textContent = t.shown;
+  $("qsel").addEventListener("change", () => cmd("q", Number($("qsel").value)));
+  // the bar answers within a few seconds: until then the button waits, so a second tap can't skip a question
+  $("act").addEventListener("click", () => { const v = view(); if (!v) return; wait($("act")); cmd($("act").dataset.x, null, false, `${v.m}.${v.qi}.${v.p}`); });
+  $("qr").addEventListener("click", () => { if (!snap) return; wait($("qr")); cmd("qr", !snap.qr); });
+  $("autob").addEventListener("click", () => { const v = view(); if (!v) return; wait($("autob")); cmd("auto", !!v.pa); });
+  setPill("wait", t.connecting);
+  openedAt = nowS();
+  // the last 10 minutes: enough to count the votes of a question already open
+  listen(topic + "," + topic + "s," + topic + "v" + pin, (m, time, from) => {
+    if (!m) return;
+    if (from === topic + "v" + pin) { if (m.k === "snap" && time >= snapT) { snap = m; snapT = time; if (time >= openedAt - 5) freshAt = Date.now(); renderHost(true); } }
+    else if (from === topic + "s") { if (m.k === "state" && time >= hstT) { hst = m; hstT = time; if (time >= openedAt - 5) freshAt = Date.now(); renderHost(true); } }
+    else if (from === topic) guestMsg(m, time);
+  }, () => {}, String(Math.floor(openedAt) - 3 * 3600)); // 3 hours back: every player who joined since the bar started
+  hello();
+  setInterval(hello, 600000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - helloAt > 120000) hello(); });
+  setInterval(() => { hostPill(); hostTimer(); }, 500);
+  function hello() { cmd("hello", null, true); }
+  function cmd(x, v, quiet, at) {
+    if (x === "hello") helloAt = Date.now();
+    else predict(x, v);
+    if (!quiet && navigator.vibrate) navigator.vibrate(20);
+    return post(hostTopic, at ? { v, k: "cmd", x, at } : { v, k: "cmd", x }).then((ok) => {
+      if (!ok && x !== "hello") {
+        // not sent (no network, or the day's ntfy.sh limit): back to what the bar really shows, buttons usable again
+        guess = null;
+        document.querySelectorAll(".pending").forEach((b) => { b.classList.remove("pending"); b.disabled = false; });
+        renderHost(false);
+      }
+      return ok;
+    });
+  }
+  window.hostCmd = cmd;
+}
+/** A guest's message: a phone to count, a vote, or a wall message. */
+function guestMsg(m, time) {
+  if (!m || typeof m.u !== "string") return;
+  if (m.k === "join") players[m.u] = { n: ascii(m.n || "").slice(0, 12) || anonName(m.u), time };
+  if (m.k === "vote" && Number.isInteger(m.a)) votes.push({ u: m.u, a: m.a, time });
+  else if (m.k === "msg" && typeof m.t === "string") notes.push({ n: ascii(m.n || "").slice(0, 12), t: ascii(m.t).slice(0, 60), time });
+  if (votes.length > 3000) votes.splice(0, 1000);
+  if (notes.length > 200) notes.splice(0, 50);
+  renderHost(false);
+}
+// The page shows the result of a tap at once, as it expects the bar to do it; the bar's own answer, a few seconds
+// later, replaces the guess (it wins if it differs). The tapped button stays disabled until then.
+let guess = null;
+function predict(x, val) {
+  const v = view();
+  if (!v) return;
+  const n = v.qs.length, next = n ? (v.qi + 1) % n : 0, last = !n || v.qi >= n - 1;
+  let g = null;
+  // into poll or quiz from another mode: the questions are that mode's own list, which only the bar knows
+  if (x === "mode") g = val === "lobby" ? { m: "lobby" } : { m: val, p: "ready", qi: 0, oa: 0, c: [], b: [], ...(val !== v.m ? { wait: true, qs: [], o: [], rs: [] } : {}) };
+  else if (x === "q") g = { qi: val, p: "ready", c: [], b: [] };
+  // no guessed 3-2-1: the bar starts its own when it reads the tap, and the phones follow the bar's
+  else if (x === "open") g = { p: "open", oa: Math.floor(nowS()) + (v.m === "quiz" ? 3 : 0), ca: 0, c: [], b: [], go: 0, end: 0 };
+  else if (x === "close") g = { p: "closed", ca: Math.floor(nowS()) };
+  else if (x === "next" && v.p === "closed") g = v.m === "quiz" ? { p: "board" } : { p: "ready", qi: next, c: [], b: [] };
+  else if (x === "next" && v.p === "board") g = { p: "ready", qi: last ? 0 : next, c: [], b: [] };
+  if (!g) return;
+  guess = { at: Date.now(), g };
+  renderHost(false);
+  // the bar may say nothing (busy network): the guess must still go after 10 s, so draw again then
+  const mine = guess;
+  setTimeout(() => { if (guess === mine) renderHost(false); }, 10300);
+}
+/** What the bar shows now: the newer of its state for the guests and its last snapshot, with the snapshot's extras. */
+function view() {
+  if (!snap && !hst) return null;
+  const v = Object.assign({ qs: [], rs: [], c: [], b: [], q: [], nq: 0, qt: 0, w: [], ap: true, qr: false, ph: 0, left: -1, oa: 0, ca: 0, au: false, pa: false, nx: 0, go: 0 }, snap || {});
+  if (hst && (!snap || hstT >= snapT)) {
+    v.m = hst.m; v.p = hst.p || v.p;
+    if (hst.qk) { const k = String(hst.qk).split("."); v.qi = Number(k[0]) || 0; const oa = Number(k[1]) || 0; if (oa !== v.oa) { v.oa = oa; v.ca = 0; v.c = []; v.b = []; } }
+    if (Array.isArray(hst.o)) v.o = hst.o;
+    v.end = hst.end || 0;
+    v.go = hst.go || 0;
+    v.nx = hst.nx || 0;
+    if (typeof hst.ap === "boolean") v.ap = hst.ap;
+    if (v.p === "open") v.c = [];
+  }
+  if (guess) {
+    // the bar answered since the tap (or 10 s went by): its word counts, not the guess
+    if (freshAt > guess.at + 200 || Date.now() - guess.at > 10000) guess = null;
+    else Object.assign(v, guess.g);
+  }
+  return v;
+}
+/** Live counts from the votes this page saw: each phone's first answer, from the vote's opening to its closing. */
+function counts(v) {
+  const n = (v.o || []).length, c = new Array(n).fill(0), done = new Set();
+  if (v.p === "ready" || !v.oa) return c; // not opened yet: votes from an earlier round don't count
+  for (const x of votes) {
+    if (x.time < v.oa - 1 || (v.p !== "open" && v.ca && x.time > v.ca) || done.has(x.u) || x.a < 0 || x.a >= n) continue;
+    done.add(x.u); c[x.a]++;
+  }
+  return c;
+}
+function hostPill() {
+  const v = view();
+  if (v && v.net === "quota") { setPill("", t.qbar); return; }
+  // each "hello" (every 10 minutes, and when the page comes back) makes the bar send a snapshot: no answer within 20 s
+  // means it is not listening
+  const answered = freshAt > 0 && freshAt >= helloAt - 1000, grace = Date.now() - helloAt < 20000;
+  if (answered || (freshAt > 0 && grace)) setPill("live", t.hostOk);
+  else if (grace) setPill("wait", t.connecting);
+  else setPill("", t.offbar);
+}
+function hostTimer() {
+  const v = view();
+  if (!v || (v.m !== "poll" && v.m !== "quiz")) return;
+  const n = nowS();
+  if (v.p === "open" && v.go && n < v.go) { $("htimer").hidden = false; $("htimer").textContent = String(Math.ceil(v.go - n)); }
+  else if (v.p === "open" && v.end) { $("htimer").hidden = false; $("htimer").textContent = Math.max(0, Math.ceil(v.end - n)) + "s"; }
+  else $("htimer").hidden = true;
+  const nx = v.nx && (v.p === "closed" || v.p === "board") ? Math.ceil(v.nx - n) : 0;
+  $("hnext").hidden = !(nx > 0);
+  if (nx > 0) $("hnext").textContent = (v.p === "closed" ? t.scoresIn : t.nextIn) + " " + nx + "s";
+}
+/** A button waits for the bar's answer, at most 10 s. */
+function wait(b) {
+  b.classList.add("pending"); b.disabled = true;
+  setTimeout(() => { if (b.classList.contains("pending")) { b.classList.remove("pending"); b.disabled = false; } }, 10000);
+}
+let lastVote = "";
+function renderHost(fromBar) {
+  const v = view();
+  if (!v) return;
+  const m = v.m;
+  if (fromBar) document.querySelectorAll(".pending").forEach((b) => { b.classList.remove("pending"); b.disabled = false; });
+  hostPill();
+  const pl = playerList();
+  $("s-ph").textContent = Math.max(v.ph || 0, pl.length); $("s-mode").textContent = t["m_" + m] || m;
+  $("hl-pl").textContent = t.players + " (" + pl.length + ")";
+  $("h-chips").innerHTML = pl.length ? chipHtml(pl, 60) : `<span class="chip" style="background:none;border:0;color:var(--dim)">${esc(t.none)}</span>`;
+  $("s-q").textContent = v.wait ? "…" : m === "poll" || m === "quiz" ? (v.qs.length ? (v.qi + 1) + "/" + v.qs.length : "A-D") : "–";
+  document.querySelectorAll("#seg button").forEach((b) => b.classList.toggle("on", b.dataset.m === m));
+  ["hs-lobby", "hs-vote", "hs-wall"].forEach((id) => ($(id).hidden = true));
+  $("hleft").hidden = !(v.left >= 0); $("hleft").textContent = v.left + " " + t.left;
+  if (m === "poll" || m === "quiz") {
+    $("hs-vote").hidden = false;
+    const key = (v.wait ? "…" : v.qs.join("|")) + v.qi + v.p;
+    if (key !== lastVote) {
+      lastVote = key;
+      $("qsel").innerHTML = v.wait ? "<option>…</option>" : v.qs.length ? v.qs.map((q, i) => `<option value="${i}"${i === v.qi ? " selected" : ""}>${i + 1}. ${esc(q)}</option>`).join("") : `<option>${esc(t.noQ)}</option>`;
+    }
+    $("qsel").disabled = !v.qs.length || v.p === "open";
+    $("hq").textContent = v.wait ? "…" : v.qs[v.qi] || "";
+    const c = v.p !== "open" && v.c && v.c.length === (v.o || []).length ? v.c : counts(v);
+    const tot = c.reduce((a, b) => a + b, 0);
+    const res = c.map((x) => (tot ? Math.round((x * 100) / tot) : 0));
+    const right = typeof v.rs[v.qi] === "number" ? v.rs[v.qi] : -1;
+    results($("hres"), v.o || [], res, m === "quiz" ? right : -1, c);
+    const last = !v.qs.length || v.qi >= v.qs.length - 1;
+    const act = { ready: ["open", t.a_open, "btn go"], open: ["close", t.a_close, "btn stop"], closed: ["next", m === "quiz" ? t.a_board : (v.qs.length ? t.a_next : t.a_quick), "btn main"], board: ["next", last ? t.a_again : t.a_next, "btn main"] }[v.p] || ["open", t.a_open, "btn go"];
+    // the new label at once (the button stays disabled while the bar has not answered)
+    const busy = $("act").classList.contains("pending");
+    $("act").dataset.x = act[0]; $("act").textContent = act[1]; $("act").className = act[2] + (busy ? " pending" : "");
+    if (v.wait) $("act").disabled = true; // until the bar shows the new mode's first question
+    else if (!busy) $("act").disabled = false;
+    $("qr").classList.toggle("main", !!v.qr);
+    // the auto quiz: pause it to talk, resume it to go on
+    $("autob").hidden = !(m === "quiz" && v.au) || (v.p === "board" && last); // nothing to pause on the final scores
+    $("hv-board").textContent = v.p === "board" && last ? t.finalT : t.boardT;
+    if (!$("autob").classList.contains("pending")) $("autob").textContent = v.pa ? t.a_resume : t.a_pause;
+    hostTimer();
+    $("board").hidden = m !== "quiz" || !v.b.length || v.p === "open" || v.p === "ready";
+    $("blist").innerHTML = v.b.map((r, i) => `<div class="item"><div class="tx">${i + 1}. ${esc(r[0])}</div><b>${r[1]}</b></div>`).join("");
+  } else if (m === "wall") {
+    $("hs-wall").hidden = false;
+    // the bar's queue, plus the messages that came in after its last snapshot (when they wait for approval)
+    const key = (q) => q[1] + "\n" + q[0];
+    const q = v.q.filter((x) => !handled.has(key(x)));
+    const removed = v.q.length - q.length;
+    const newer = notes.filter((x) => x.time > v.qt);
+    let extra = 0;
+    if (v.ap) for (const x of newer) { const k = [x.n, x.t]; if (!handled.has(key(k)) && !q.some((y) => key(y) === key(k))) { q.push(k); extra++; } }
+    $("hw-wait").textContent = t.waiting + " (" + (Math.max(0, v.nq - removed) + extra) + ")";
+    const list = q.slice(0, 8);
+    $("queue").innerHTML = list.length ? list.map((x, i) => `<div class="item"><div class="tx">${esc(x[1])}<small>${esc(x[0])}</small></div><button class="ok" data-i="${i}" data-x="approve">✓</button><button class="no" data-i="${i}" data-x="skip">✕</button></div>`).join("") : `<div class="item"><div class="tx">${esc(t.none)}</div></div>`;
+    $("queue").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      const x = list[Number(b.dataset.i)];
+      handled.add(key(x));
+      b.closest(".item").style.opacity = ".35";
+      b.closest(".item").querySelectorAll("button").forEach((y) => (y.disabled = true));
+      post(topic + "h" + pin, { k: "cmd", x: b.dataset.x, t: x[1], n: x[0] });
+      if (b.dataset.x === "approve") shownLocal.push(x);
+      setTimeout(() => renderHost(false), 400); // leaves the queue (and goes up on the wall) at once, not at the bar's next snapshot
+    }));
+    // on the wall: the bar's last three, then what this page approved or saw go straight up since
+    const shownList = v.w.slice();
+    for (const x of shownLocal) if (!shownList.some((y) => key(y) === key(x))) shownList.push(x);
+    if (!v.ap) for (const x of newer) { const k = [x.n, x.t]; if (!shownList.some((y) => key(y) === key(k))) shownList.push(k); }
+    $("shown").innerHTML = shownList.length ? shownList.slice(-5).reverse().map((x) => `<div class="item"><div class="tx">${esc(x[1])}<small>${esc(x[0])}</small></div></div>`).join("") : `<div class="item"><div class="tx">${esc(t.none)}</div></div>`;
+  } else $("hs-lobby").hidden = false;
+}
+const shownLocal = [];
+
+// start: everything above is declared by now
+if (!/^crowd[a-z0-9]{8,20}$/.test(topic)) {
+  $("bad").hidden = false; $("bad").textContent = t.bad;
+} else {
+  $("room").textContent = topic.slice(-4).toUpperCase();
+  if (pin) startHost(); else startGuest();
+}
+</script>
+</body>
+</html>

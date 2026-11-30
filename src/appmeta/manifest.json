@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "id": "app.foxanthrope.crowd",
+  "name": "Crowd",
+  "version": "0.1.0",
+  "api_version": "27.14.0",
+  "description": "The room's phones become remotes: live polls, a quiz with a leaderboard and a moderated message wall. Scan the QR code, no app needed.",
+  "author": "Foxanthrope",
+  "heap_size_kib": 192
+}
