@@ -12,6 +12,8 @@
 2. Guests scan it and type their name. The page has four big answer buttons and a message box, in the bar's language; the bar greets each newcomer, and every phone shows who is here and, after each quiz question, the leaderboard.
 3. Turn the wheel to choose a mode and press START.
 
+Names, questions, answers and messages keep their accents (Léa, Molière, Félicitations !): Crowd draws them with its own pixel font.
+
 Each bar makes its own secret room (a random 12-character name). Phones send their taps to it through ntfy.sh, a free open-source message relay; the bar reads them. Nothing else is stored, there is no account, and you can make a new room at any time.
 
 ## Organiser mode

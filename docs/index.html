@@ -239,8 +239,21 @@ $("foot").textContent = t.foot;
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 let uid = store.get("crowd_uid");
 if (!uid) { uid = Math.random().toString(36).slice(2, 10); store.set("crowd_uid", uid); }
-// The BUSY Bar draws ASCII only: accents are dropped here, where the browser can do it.
-const ascii = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[^\x20-\x7e]/g, "").replace(/\s+/g, " ").trim();
+// The BUSY Bar writes people's text with its own pixel font: these are its letters (accents included), and the ones it
+// writes as others. Text is cleaned here exactly as the bar cleans it, since the pages and the bar compare names and messages.
+const PIX = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZØŁabcdefghıȷklmnopqrstuvwxyzßøł !¡?¿-'.,\"#$%&()*+/:;<=>@[\\]^_`{|}~€«»°áéíóúýćńśźĺŕÁÉÍÓÚÝĆŃŚŹĹŔàèìòùÀÈÌÒÙâêîôûĉĝĥĵŝŵŷÂÊÎÔÛĈĜĤĴŜŴŶäëïöüÿÄËÏÖÜŸãñõÃÑÕåůÅŮčďěňřšťžČĎĚŇŘŠŤŽiżėġjŻĖĠİăğŭĂĞŬőűŐŰāēīōūĀĒĪŌŪçşţÇŞŢąęįųĄĘĮŲșțȘȚ";
+const PIX_SUB = {"æ": "ae", "Æ": "AE", "œ": "oe", "Œ": "OE", "đ": "d", "Đ": "D", "ð": "d", "Ð": "D", "þ": "th", "Þ": "Th", "’": "'", "‘": "'", "ʼ": "'", "“": "\"", "”": "\"", "„": "\"", "…": "...", "–": "-", "—": "-", "×": "x"};
+const clean = (s) => {
+  let src = String(s || "");
+  try { src = src.normalize("NFC"); } catch (e) {}
+  let out = "";
+  for (const ch of src) {
+    if (PIX.includes(ch)) out += ch;
+    else if (PIX_SUB[ch]) out += PIX_SUB[ch];
+    else if (/\s/.test(ch)) out += " ";
+  }
+  return out.replace(/ +/g, " ").trim();
+};
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nowS = () => Date.now() / 1000;
 /** A player without a name (an older page): named like the BUSY Bar names it, "Guest" and 3 letters of its id. */
@@ -316,7 +329,7 @@ function startGuest() {
     if (from === topic + "s") {
       if (m.k === "state" && time >= stT) { st = m; stT = time; stAt = Date.now(); render(); joinSoon(); }
     } else if (m.k === "join" && typeof m.u === "string") {
-      players[m.u] = { n: ascii(m.n || "").slice(0, 12) || anonName(m.u), time };
+      players[m.u] = { n: clean(m.n || "").slice(0, 12).trim() || anonName(m.u), time };
       chips();
     }
   }, (x) => {
@@ -357,7 +370,7 @@ function chips() {
   if ($("host").hidden === false) renderHost(false);
 }
 function send(body, quiet) { return post(topic, Object.assign({ v: 1, u: uid, n: nick() }, body), quiet); }
-function nick() { return ascii($("nick").value).slice(0, 12); }
+function nick() { return clean($("nick").value).slice(0, 12).trim(); }
 function setPill(cls, text) { $("pill").className = "pill " + cls; $("pill").textContent = text; }
 function showTab(name) {
   tab = name;
@@ -460,7 +473,7 @@ document.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () 
 // Message: 60 characters, sent once.
 $("text").addEventListener("input", () => ($("left").textContent = String(60 - $("text").value.length)));
 $("send").addEventListener("click", () => {
-  const text = ascii($("text").value).slice(0, 60);
+  const text = clean($("text").value).slice(0, 60).trim();
   if (!text) return toast(t.empty, true);
   $("send").disabled = true;
   send({ k: "msg", t: text }).then((ok) => { $("send").disabled = false; if (ok) { $("text").value = ""; $("left").textContent = "60"; toast(t.sent); } });
@@ -538,9 +551,9 @@ function startHost() {
 /** A guest's message: a phone to count, a vote, or a wall message. */
 function guestMsg(m, time) {
   if (!m || typeof m.u !== "string") return;
-  if (m.k === "join") players[m.u] = { n: ascii(m.n || "").slice(0, 12) || anonName(m.u), time };
+  if (m.k === "join") players[m.u] = { n: clean(m.n || "").slice(0, 12).trim() || anonName(m.u), time };
   if (m.k === "vote" && Number.isInteger(m.a)) votes.push({ u: m.u, a: m.a, time });
-  else if (m.k === "msg" && typeof m.t === "string") notes.push({ n: ascii(m.n || "").slice(0, 12), t: ascii(m.t).slice(0, 60), time });
+  else if (m.k === "msg" && typeof m.t === "string") notes.push({ n: clean(m.n || "").slice(0, 12).trim(), t: clean(m.t).slice(0, 60).trim(), time });
   if (votes.length > 3000) votes.splice(0, 1000);
   if (notes.length > 200) notes.splice(0, 50);
   renderHost(false);

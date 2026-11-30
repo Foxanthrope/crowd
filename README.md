@@ -53,6 +53,8 @@ Quiz:  Capital of Australia? | Sydney | *Canberra | Melbourne | Perth
 
 With an empty list, Crowd asks a quick A / B / C / D question, so you can vote on anything by voice.
 
+**Accents are kept.** Names, questions, answers, messages and the event name show as they were typed (*Léa*, *Molière*, *Félicitations !*): the BUSY Bar's fonts have no accented letters, so Crowd draws people's text with its own pixel font (é, è, ê, ë, à, ç, ñ, ü, ø, ł, š, ș, «», €...). An answer too long for its line slides by. Only the small scrolling line on the front drops the accents (*+ Lea*): it is too low for them.
+
 **A vote closes as soon as every player has answered**, poll or quiz: no waiting for the timer when the whole room is done. The timer (or OK) closes it otherwise.
 
 ## Run it from your phone (organiser mode)
@@ -99,7 +101,7 @@ If the page gets no word from the bar (for example when the day's ntfy.sh allowa
 | Setting | What it does |
 | --- | --- |
 | Language | English, French, Spanish, German or Italian, for the bar and the phone page. |
-| Event name | Shown on the back of the lobby, e.g. *Lea & Tom*. |
+| Event name | Shown on the back of the lobby, e.g. *Léa & Tom*. |
 | Wall approval | On by default: each message waits for OK. Off: messages show at once. |
 | Quiz time | 10, 20 or 30 seconds per question. |
 | Quiz plays by itself | On by default: answer, scores and next question follow on their own. Off: you move on with START. |

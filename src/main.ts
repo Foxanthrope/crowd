@@ -4,6 +4,7 @@ import { generateXpm2 } from "@busy-app/busy-lib";
 import manifest from "./appmeta/manifest.json";
 import { encodeQr, qrLayout, qrToXpm } from "./qr";
 import { LANGS, tr, type Lang } from "./texts";
+import { pixAscii, pixClean, pixGrid, pixWidth } from "./pixfont";
 
 /**
  * Crowd: the room's phones become remotes for the BUSY Bar. The back shows a QR code; whoever scans it gets a page with
@@ -139,21 +140,16 @@ const state = {
 const t = (key: string) => tr(key, state.lang);
 
 // --- Text helpers ------------------------------------------------------------------------------------------------------
-const ACCENTS: Record<string, string> = {
-  à: "a", â: "a", ä: "a", á: "a", ã: "a", å: "a", ç: "c", é: "e", è: "e", ê: "e", ë: "e", í: "i", ì: "i", î: "i", ï: "i", ñ: "n", ó: "o", ò: "o", ô: "o", ö: "o", õ: "o", ú: "u", ù: "u", û: "u", ü: "u", ý: "y", ÿ: "y", ß: "ss", œ: "oe", æ: "ae",
-};
-/** ASCII for the bar's fonts: settings may hold accents. */
+/**
+ * Text from people (names, messages, questions, answers) keeps its accents: the bar's fonts have none, so the app draws
+ * it with its own pixel font. The phones' page cleans text exactly the same way (they compare names and messages).
+ */
+export function clean(s: string, max: number): string {
+  return pixClean(String(s), 100000).slice(0, max).trim();
+}
+/** Without accents, for the bar's own small fonts ("Léa" -> "Lea"). */
 export function ascii(s: string, max: number): string {
-  let out = "";
-  for (const ch of s) {
-    const low = ch.toLowerCase();
-    const rep = ACCENTS[low];
-    if (rep) out += ch === low ? rep : rep.toUpperCase();
-    else if (ch >= " " && ch <= "~") out += ch;
-    else if (ch === "’" || ch === "‘") out += "'";
-    else if (ch === "\n" || ch === "\t") out += " ";
-  }
-  out = out.replace(/\s+/g, " ").trim();
+  const out = pixAscii(String(s));
   return out.length > max ? out.slice(0, max) : out;
 }
 
@@ -244,7 +240,7 @@ const wrapN = (i: number, n: number) => ((i % n) + n) % n;
 export function parseQuestion(raw: unknown): Question | null {
   if (typeof raw !== "string") return null;
   const parts = raw.split("|").map((p) => p.trim());
-  const text = ascii(parts[0] || "", 120);
+  const text = clean(parts[0] || "", 120);
   const options: string[] = [];
   let right = -1;
   for (const p of parts.slice(1)) {
@@ -255,8 +251,8 @@ export function parseQuestion(raw: unknown): Question | null {
       if (right < 0) right = options.length;
       o = o.slice(1).trim();
     }
-    const clean = ascii(o, 40);
-    if (clean) options.push(clean);
+    const opt = clean(o, 40);
+    if (opt) options.push(opt);
   }
   if (!text || options.length < 2) return null;
   return { text, options, right };
@@ -345,7 +341,7 @@ export function receive(m: Incoming, time: number): void {
   const id = m.u.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 16);
   if (!id) return;
   const u = "u" + id;
-  const name = ascii(typeof m.n === "string" ? m.n : "", 12) || state.seen[u] || `${t("anon")} ${id.slice(0, 3).toUpperCase()}`;
+  const name = clean(typeof m.n === "string" ? m.n : "", 12) || state.seen[u] || `${t("anon")} ${id.slice(0, 3).toUpperCase()}`;
   if (state.seen[u] === undefined && Object.keys(state.seen).length >= 500) return;
   if (state.seen[u] === undefined || (m.k === "join" && state.seen[u] !== name)) {
     // a new player (or a new name): the bar says hello for a few seconds
@@ -368,7 +364,7 @@ export function receive(m: Incoming, time: number): void {
     }
     if (onVote) onVote(); // everyone has answered (scores counted first)? then the vote closes
   } else if (m.k === "msg" && typeof m.t === "string") {
-    const text = ascii(m.t, 60);
+    const text = clean(m.t, 60);
     if (!text) return;
     const note = { n: name, t: text };
     if (state.approve) {
@@ -411,7 +407,7 @@ function restore(): void {
     if (typeof s.pick === "number") state.pick = wrapN(Math.floor(s.pick), MODES.length);
     if (Array.isArray(s.wall)) {
       state.wall = [];
-      for (const w of s.wall as Note[]) if (w && typeof w.t === "string" && typeof w.n === "string") state.wall.push({ n: ascii(w.n, 12), t: ascii(w.t, 60) });
+      for (const w of s.wall as Note[]) if (w && typeof w.t === "string" && typeof w.n === "string") state.wall.push({ n: clean(w.n, 12), t: clean(w.t, 60) });
     }
     state.wallAt = Math.max(0, state.wall.length - 1);
   } catch {
@@ -433,8 +429,14 @@ const MODE_ICON: Record<string, [string[], string]> = {
   room: [["###.###.###.", "###.###.###.", "###.###.###.", "............", "###.###.###.", "###.###.###.", "###.###.###.", "............", "###.###.###.", "###.###.###.", "###.###.###.", "............"], WHITE],
 };
 const xpmCache: Record<string, string> = {};
+/** Pictures are kept to draw them again quickly; a cap keeps the memory small. */
+function trimCache(): void {
+  const keys = Object.keys(xpmCache);
+  if (keys.length >= 60) for (const k of keys) delete xpmCache[k];
+}
 function icon(grid: string[], color: string): string {
   const key = color + grid.join("");
+  if (!xpmCache[key]) trimCache();
   if (!xpmCache[key]) xpmCache[key] = generateXpm2({ palette: { "#": color.slice(0, 7), ".": "none" }, grid });
   return xpmCache[key];
 }
@@ -467,6 +469,90 @@ function text(id: string, s: string, font: string, color: string, x: number, y: 
   }
   return e;
 }
+// People's text in the pixel font. A line too long for its room slides: a pause on its start, 2 pixels every 100 ms,
+// a pause on its end, again.
+const SLIDE_WAIT = 1000, SLIDE_STEP = 100, SLIDE_END = 1500;
+let sliding = false; // a line slides on the screen being drawn: redraw often
+const slideFrom = Date.now();
+const lineGrids: Record<string, string[]> = {};
+const textPics: Record<string, string> = {};
+function lineGrid(s: string, cropTop: boolean): string[] {
+  const key = (cropTop ? "c" : "f") + s;
+  if (!lineGrids[key]) {
+    if (Object.keys(lineGrids).length >= 16) for (const k in lineGrids) delete lineGrids[k];
+    let g = pixGrid(s, 1);
+    // the top row is only for accents on capitals (É): the front, short of room, drops it when it is empty
+    if (cropTop && g.length && !g[0].includes("#")) g = g.slice(1);
+    lineGrids[key] = g;
+  }
+  return lineGrids[key];
+}
+/**
+ * A line of people's text: like text(), in the app's pixel font (with accents). `y` is where the bar's small font would
+ * start; the line is 11 pixels high (capitals from its third row). Null for an empty line.
+ */
+function ptext(id: string, s: string, color: string, x: number, y: number, align: "top_left" | "top_mid", room: number, display = "front", cropTop = false): El | null {
+  const full = lineGrid(s, cropTop);
+  if (!full.length) return null;
+  const w = full[0].length;
+  let grid = full;
+  if (w > room) {
+    const over = w - room;
+    const period = SLIDE_WAIT + Math.ceil(over / 2) * SLIDE_STEP + SLIDE_END;
+    const t = (Date.now() - slideFrom) % period;
+    const off = t < SLIDE_WAIT ? 0 : Math.min(over, Math.floor((t - SLIDE_WAIT) / SLIDE_STEP) * 2);
+    grid = full.map((r) => r.slice(off, off + room));
+    sliding = true;
+  }
+  const shown = grid[0].length;
+  const left = align === "top_mid" ? x - Math.floor(shown / 2) : x;
+  const key = `${color}:${cropTop ? 1 : 0}:${s}`;
+  let data = w <= room ? textPics[key] : "";
+  if (!data) {
+    data = generateXpm2({ palette: { "#": color.slice(0, 7), ".": "none" }, grid });
+    if (w <= room) {
+      // a line's picture weighs about 2 KiB: only the screen's own lines are kept (a sliding line changes every frame)
+      if (Object.keys(textPics).length >= 16) for (const k in textPics) delete textPics[k];
+      textPics[key] = data;
+    }
+  }
+  return img(id, data, Math.max(0, left), Math.max(0, cropTop ? y : y - 1), display);
+}
+const pushP = (els: El[], e: El | null) => { if (e) els.push(e); };
+/** People's text on lines of `maxPx` in the pixel font, on spaces where it can; the last line ends with ".." if cut. */
+export function pwrap(s: string, maxPx: number, lines: number): string[] {
+  const out: string[] = [];
+  let cur = "";
+  const fits = (x: string) => pixWidth(x) <= maxPx;
+  for (let w of s.split(" ")) {
+    while (w && !fits(w)) {
+      const chars = Array.from(w);
+      let cut = chars.length - 1;
+      while (cut > 1 && !fits(chars.slice(0, cut).join(""))) cut--;
+      if (cur) {
+        out.push(cur);
+        cur = "";
+      }
+      out.push(chars.slice(0, cut).join(""));
+      w = chars.slice(cut).join("");
+    }
+    if (!w) continue;
+    if (!cur) cur = w;
+    else if (fits(cur + " " + w)) cur += " " + w;
+    else {
+      out.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) out.push(cur);
+  if (out.length > lines) {
+    out.length = lines;
+    let last = Array.from(out[lines - 1]);
+    while (last.length > 1 && !fits(last.join("") + "..")) last = last.slice(0, -1);
+    out[lines - 1] = last.join("") + "..";
+  }
+  return out;
+}
 const rect = (id: string, x: number, y: number, w: number, h: number, color: string, display = "front"): El => ({
   id, type: "rectangle", x, y, width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)), fill: "solid", fill_colors: [color], border_width: 0, display,
 });
@@ -479,7 +565,7 @@ function frontEls(): El[] {
     const m = MODES[state.pick];
     iconEl(MODE_ICON[m][0], MODE_ICON[m][1]);
     els.push(text("f_title", t("m_" + m), "small", WHITE, 17, 0, "top_left", W));
-    if (fresh()) els.push(text("f_sub", `+ ${state.newName}`, "tiny", GREEN, 17, 10, "top_left", W));
+    if (fresh()) els.push(text("f_sub", `+ ${ascii(state.newName, 40)}`, "tiny", GREEN, 17, 10, "top_left", W));
     else els.push(text("f_sub", state.hint ? t("go") : `${count()} ${t(count() === 1 ? "phone" : "phones")}`, "tiny", DIM, 17, 10, "top_left", W));
   } else if (state.mode === "host") {
     iconEl(MODE_ICON.room[0], hostAlive() ? GREEN : ORANGE);
@@ -499,11 +585,12 @@ function frontEls(): El[] {
     } else if (state.phase === "ready") {
       iconEl(MODE_ICON[state.mode][0], MODE_ICON[state.mode][1]);
       els.push(text("f_title", isQuick() ? t("quick") : `Q${state.qi + 1}/${state.questions.length}`, "small", WHITE, 17, 0, "top_left", W));
-      els.push(text("f_sub", isQuick() ? t("go") : question().text, "tiny", DIM, 17, 10, "top_left", W));
+      els.push(text("f_sub", isQuick() ? t("go") : ascii(question().text, 200), "tiny", DIM, 17, 10, "top_left", W));
     } else if (state.phase === "board") {
       const top = ranking()[0];
       iconEl(MODE_ICON.quiz[0], MODE_ICON.quiz[1]);
-      els.push(text("f_title", top ? top.n : t("board"), "small", WHITE, 17, 0, "top_left", W));
+      if (top) pushP(els, ptext("f_name", top.n, WHITE, 17, 0, "top_left", W, "front", true));
+      else els.push(text("f_title", t("board"), "small", WHITE, 17, 0, "top_left", W));
       els.push(text("f_sub", top ? `${top.s}` : t("nobody"), "tiny", ORANGE, 17, 10, "top_left", W));
     } else {
       // live bars, one per answer, in the answer's colour; the total (or the quiz timer) on the left
@@ -526,7 +613,7 @@ function frontEls(): El[] {
     if (state.approve && state.queue.length > 0) {
       const q = state.queue[0];
       els.push(text("f_title", `${state.queue.length} ${t("waiting")}`, "small", ORANGE, 17, 0, "top_left", W));
-      els.push(text("f_sub", state.hint ? `${t("approve")}  ${t("reject")}` : `${q.n}: ${q.t}`, "tiny", WHITE, 17, 10, "top_left", W));
+      els.push(text("f_sub", state.hint ? `${t("approve")}  ${t("reject")}` : ascii(`${q.n}: ${q.t}`, 200), "tiny", WHITE, 17, 10, "top_left", W));
     } else {
       els.push(text("f_title", t("m_wall"), "small", WHITE, 17, 0, "top_left", W));
       els.push(text("f_sub", state.approve ? t("no_new") : `${state.wall.length} ${t("messages")}`, "tiny", DIM, 17, 10, "top_left", W));
@@ -572,7 +659,9 @@ function backEls(): El[] {
       return els;
     }
     const title = state.title || "CROWD";
-    els.push(text("b_t", title, "bold", WHITE, BC, 4, "top_mid", BW, B));
+    // a title with accents in the pixel font, else the bar's bold one
+    if (/^[\x20-\x7e]*$/.test(title)) els.push(text("b_t", title, "bold", WHITE, BC, 4, "top_mid", BW, B));
+    else pushP(els, ptext("b_tp", title, WHITE, BC, 5, "top_mid", BW, B));
     els.push(text("b_l0", t("scan"), "tiny", DIM, BC, 18, "top_mid", BW, B));
     els.push(text("b_big", String(count()), "large", WHITE, BC, 29, "top_mid", BW, B));
     els.push(text("b_l1", t(count() === 1 ? "phone" : "phones"), "tiny", DIM, BC, 44, "top_mid", BW, B));
@@ -597,7 +686,7 @@ function backEls(): El[] {
       if (rows.length === 0) els.push(text("b_l0", t("nobody"), "small", DIM, CX, 30, "top_mid", 144, B));
       rows.slice(0, 5).forEach((r, i) => {
         const y = 16 + i * 10;
-        els.push(text(`b_r${i}`, `${i + 1}. ${r.n}`, "small", i === 0 ? WHITE : DIM, 8, y, "top_left", 0, B));
+        pushP(els, ptext(`b_r${i}`, `${i + 1}. ${r.n}`, i === 0 ? WHITE : DIM, 8, y, "top_left", 112, B));
         els.push(text(`b_s${i}`, String(r.s), "small", i === 0 ? WHITE : DIM, 140, y, "top_right", 0, B));
       });
       els.push(text("b_f", t(last ? "final_foot" : state.nextAt > 0 ? "auto_foot" : "board_foot"), "tiny", FAINT, CX, 72, "top_mid", 144, B));
@@ -605,8 +694,8 @@ function backEls(): El[] {
     }
     // the question on two lines, then one row per answer: shape, letter, answer, bar and count
     const head = isQuick() ? t("quick_hint") : q.text;
-    const lines = wrapPx(head, 144, "small", 2);
-    lines.forEach((l, i) => els.push(text(`b_q${i}`, l, "small", WHITE, CX, i * 9, "top_mid", 144, B)));
+    const lines = pwrap(head, 144, 2);
+    lines.forEach((l, i) => pushP(els, ptext(`b_q${i}`, l, WHITE, CX, 1 + i * 10, "top_mid", 144, B)));
     const counts = tally();
     const total = counts.reduce((a, b) => a + b, 0);
     const max = Math.max(1, ...counts);
@@ -619,7 +708,7 @@ function backEls(): El[] {
       const best = state.phase === "closed" && (state.mode === "quiz" ? right : counts[i] === max && total > 0);
       const color = state.phase === "closed" && !best ? FAINT : WHITE;
       els.push(img(`b_sh${i}`, icon(SHAPES[i], color === FAINT ? FAINT : WHITE), 2, y + 1, B));
-      els.push(text(`b_o${i}`, isQuick() ? LETTERS[i] : `${LETTERS[i]} ${q.options[i]}`, "small", color, 12, y, "top_left", plain ? 130 : 66, B));
+      pushP(els, ptext(`b_o${i}`, isQuick() ? LETTERS[i] : `${LETTERS[i]} ${q.options[i]}`, color, 12, y, "top_left", plain ? 130 : 64, B));
       if (!plain) {
         const w = counts[i] === 0 ? 1 : Math.max(2, Math.round((counts[i] / max) * 46));
         els.push(rect(`b_b${i}`, 78, y + 2, w, 6, color === FAINT ? FAINT : best ? WHITE : DIM, B));
@@ -641,8 +730,8 @@ function backEls(): El[] {
     if (!note) {
       wrapPx(t("wall_empty"), BW, "small", 6).forEach((l, i) => els.push(text(`b_l${i}`, l, "small", DIM, BC, 8 + i * 10, "top_mid", BW, B)));
     } else {
-      els.push(text("b_t", note.n, "small", ORANGE, BC, 2, "top_mid", BW, B));
-      wrapPx(note.t, BW, "small", 6).forEach((l, i) => els.push(text(`b_l${i}`, l, "small", WHITE, BC, 13 + i * 10, "top_mid", BW, B)));
+      pushP(els, ptext("b_wn", note.n, ORANGE, BC, 2, "top_mid", BW, B));
+      pwrap(note.t, BW, 6).forEach((l, i) => pushP(els, ptext(`b_wl${i}`, l, WHITE, BC, 13 + i * 10, "top_mid", BW, B)));
       if (state.wall.length > 1) els.push(text("b_f", `${state.wallAt + 1}/${state.wall.length}`, "tiny", FAINT, BC, 74, "top_mid", BW, B));
     }
     if (netLine) els.push(text("b_net", netLine, "tiny", RED, BC, 74, "top_mid", BW, B));
@@ -655,6 +744,15 @@ function backEls(): El[] {
 const shown: Record<string, string> = {};
 let drawing = false;
 let again = false;
+let animTimer: ReturnType<typeof setInterval> | undefined;
+/** A sliding line is drawn every 100 ms, and only while one slides. */
+function animate(on: boolean): void {
+  if (on && animTimer === undefined && !stopped) animTimer = setInterval(() => redraw(), SLIDE_STEP);
+  if ((!on || stopped) && animTimer !== undefined) {
+    clearInterval(animTimer);
+    animTimer = undefined;
+  }
+}
 let stopped = false;
 
 function report(e: unknown): void {
@@ -670,7 +768,9 @@ async function flush(): Promise<void> {
   try {
     do {
       again = false;
+      sliding = false;
       const els = [...frontEls(), ...backEls()];
+      animate(sliding);
       const ids: Record<string, true> = {};
       const changed: El[] = [];
       for (const e of els) {
@@ -1035,7 +1135,7 @@ function schedulePublish(): void {
 function applySettings(v: SettingsValues | null): void {
   if (!v) return;
   if (typeof v.language === "string" && (LANGS as readonly string[]).includes(v.language)) state.lang = v.language as Lang;
-  if (typeof v.title === "string") state.title = ascii(v.title, 20).toUpperCase();
+  if (typeof v.title === "string") state.title = clean(clean(v.title, 20).toUpperCase(), 20);
   if (typeof v.page === "string" && /^https:\/\/[^\s#]+$/.test(v.page.trim())) {
     const p = v.page.trim();
     state.page = p.endsWith("/") || p.endsWith(".html") ? p : p + "/";
@@ -1115,6 +1215,7 @@ export function main(): void {
     onVote = null;
     if (hintTimer !== undefined) clearInterval(hintTimer);
     if (wallTimer !== undefined) clearInterval(wallTimer);
+    animate(false);
     pollTimer = hintTimer = wallTimer = undefined;
     if (unbind) unbind();
     unbind = undefined;

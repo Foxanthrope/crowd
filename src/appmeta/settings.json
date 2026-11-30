@@ -31,7 +31,7 @@
     },
     "title": {
       "type": "string",
-      "label": "Event name on the back (optional), e.g. Lea & Tom",
+      "label": "Event name on the back (optional), e.g. Léa & Tom",
       "default": "",
       "max_length": 20
     },
