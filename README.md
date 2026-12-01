@@ -29,8 +29,8 @@ A live poll needs a big shared screen and a way for everyone to answer. The BUSY
 | **Lobby.** The back shows the QR code and how many phones have joined; the wheel picks a mode. | ![Front: Quiz, START: go](docs/img/front-lobby.png) | ![Back: QR code, Crowd, scan to join, 5](docs/img/back-lobby.png) |
 | **Quiz.** START opens the question: 3, 2, 1, then four colours, four answers and the timer. It then plays by itself, like a game show: the answer, the scores, the next question. | ![Front: 00:11 and four vote columns](docs/img/front-quiz-live.png) | ![Back: Capital of Australia? with live bars](docs/img/back-quiz-live.png) |
 | **The answer.** When the time is up, the right answer lights up. | ![Front: the blue column stays lit](docs/img/front-quiz-answer.png) | ![Back: Canberra 60%](docs/img/back-quiz-answer.png) |
-| **Leaderboard.** Fast right answers score up to 1000 points. | ![Front: Alice 450](docs/img/front-leaderboard.png) | ![Back: leaderboard, Alice 950](docs/img/back-leaderboard.png) |
-| **Wall.** Messages wait for the host: OK shows one, START skips it. | ![Front: 2 waiting](docs/img/front-wall-queue.png) | ![Back: Chloe: Happy birthday Emma! Best party ever](docs/img/back-wall-message.png) |
+| **Leaderboard.** Fast right answers score up to 1000 points. | ![Front: Alice 950](docs/img/front-leaderboard.png) | ![Back: leaderboard, Alice 950](docs/img/back-leaderboard.png) |
+| **Wall.** Messages wait for the host: OK shows one, START skips it. | ![Front: 2 waiting](docs/img/front-wall-queue.png) | ![Back: Chloé: Happy birthday Emma! Best party ever](docs/img/back-wall-message.png) |
 
 **Poll** works like the quiz without a right answer: open the vote, watch the bars grow, close it when you like, or let it close by itself after 30 s, 1 or 2 minutes.
 
