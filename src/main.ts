@@ -144,17 +144,17 @@ const t = (key: string) => tr(key, state.lang);
  * Text from people (names, messages, questions, answers) keeps its accents: the bar's fonts have none, so the app draws
  * it with its own pixel font. The phones' page cleans text exactly the same way (they compare names and messages).
  */
-export function clean(s: string, max: number): string {
+function clean(s: string, max: number): string {
   return pixClean(String(s), 100000).slice(0, max).trim();
 }
 /** Without accents, for the bar's own small fonts ("Léa" -> "Lea"). */
-export function ascii(s: string, max: number): string {
+function ascii(s: string, max: number): string {
   const out = pixAscii(String(s));
   return out.length > max ? out.slice(0, max) : out;
 }
 
 /** About how many pixels a text takes in a font: the bar's fonts are proportional; this errs on the wide side. */
-export function pxWidth(s: string, font: string): number {
+function pxWidth(s: string, font: string): number {
   if (font === "tiny") return s.length * 4;
   const k = font === "small" ? 1 : font === "large" ? 1.55 : 1.4;
   let w = 0;
@@ -170,7 +170,7 @@ export function pxWidth(s: string, font: string): number {
 }
 
 /** Splits text into lines that fit `maxPx` in `font`, on spaces where it can; the last line ends with ".." if cut. */
-export function wrapPx(s: string, maxPx: number, font: string, lines: number): string[] {
+function wrapPx(s: string, maxPx: number, font: string, lines: number): string[] {
   const words = s.split(" ");
   const out: string[] = [];
   let cur = "";
@@ -203,41 +203,11 @@ export function wrapPx(s: string, maxPx: number, font: string, lines: number): s
   return out;
 }
 
-/** Splits text into lines of at most `max` characters, on spaces where it can. */
-export function wrap(s: string, max: number, lines: number): string[] {
-  const words = s.split(" ");
-  const out: string[] = [];
-  let cur = "";
-  for (let w of words) {
-    while (w.length > max) {
-      if (cur) {
-        out.push(cur);
-        cur = "";
-      }
-      out.push(w.slice(0, max));
-      w = w.slice(max);
-    }
-    if (!cur) cur = w;
-    else if (cur.length + 1 + w.length <= max) cur += " " + w;
-    else {
-      out.push(cur);
-      cur = w;
-    }
-  }
-  if (cur) out.push(cur);
-  if (out.length > lines) {
-    out.length = lines;
-    const last = out[lines - 1];
-    out[lines - 1] = (last.length >= max ? last.slice(0, max - 2) : last) + "..";
-  }
-  return out;
-}
-
 const wrapN = (i: number, n: number) => ((i % n) + n) % n;
 
 // --- Questions ---------------------------------------------------------------------------------------------------------
 /** "Question | answer | *right answer | answer": 2 to 4 answers; a star marks the quiz's right answer. */
-export function parseQuestion(raw: unknown): Question | null {
+function parseQuestion(raw: unknown): Question | null {
   if (typeof raw !== "string") return null;
   const parts = raw.split("|").map((p) => p.trim());
   const text = clean(parts[0] || "", 120);
@@ -321,7 +291,7 @@ function tally(): number[] {
 }
 
 /** Points for a quiz answer: 0 when wrong, 500 to 1000 when right, more for a quick one. */
-export function points(right: boolean, elapsed: number, limit: number): number {
+function points(right: boolean, elapsed: number, limit: number): number {
   if (!right) return 0;
   const left = Math.max(0, Math.min(1, 1 - elapsed / limit));
   return 500 + Math.round(500 * left);
@@ -335,7 +305,7 @@ function ranking(): Array<{ u: string; n: string; s: number }> {
 }
 
 /** One phone message, at `time` (ntfy's, in seconds). */
-export function receive(m: Incoming, time: number): void {
+function receive(m: Incoming, time: number): void {
   if (!m || typeof m.u !== "string") return;
   // Phones are keyed "u" + their id: an id such as "__proto__" or "constructor" must not reach an object's built-ins.
   const id = m.u.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 16);
@@ -520,7 +490,7 @@ function ptext(id: string, s: string, color: string, x: number, y: number, align
 }
 const pushP = (els: El[], e: El | null) => { if (e) els.push(e); };
 /** People's text on lines of `maxPx` in the pixel font, on spaces where it can; the last line ends with ".." if cut. */
-export function pwrap(s: string, maxPx: number, lines: number): string[] {
+function pwrap(s: string, maxPx: number, lines: number): string[] {
   const out: string[] = [];
   let cur = "";
   const fits = (x: string) => pixWidth(x) <= maxPx;
@@ -836,7 +806,7 @@ let lastOk = 0; // when ntfy.sh last answered
 const STALE_MS = 120000; // after 2 minutes without an answer, skip what piled up: only the last minute still matters
 
 /** Reads ntfy's answer: one JSON object per line; messages carry the phone's JSON in "message". */
-export function parseNtfy(body: string): Array<{ id: string; time: number; topic: string; m: Incoming }> {
+function parseNtfy(body: string): Array<{ id: string; time: number; topic: string; m: Incoming }> {
   const out: Array<{ id: string; time: number; topic: string; m: Incoming }> = [];
   for (const line of body.split("\n")) {
     const l = line.trim();
@@ -1174,7 +1144,7 @@ function useList(): void {
 }
 
 // --- Main --------------------------------------------------------------------------------------------------------------
-export function main(): void {
+function main(): void {
   restore();
   if (!state.room) state.room = newRoom();
   if (!state.pin) state.pin = newPin();
